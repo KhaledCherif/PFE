@@ -1,0 +1,121 @@
+User:
+    name
+    prename
+    password
+    email
+    date
+    adresse
+
+JobOffer
+    id
+    #user
+    title
+    number of people wanted
+    first name
+    last name
+    nationality
+    birth date 
+    birth place
+    CIN
+    CINplace
+    CINdate
+    address
+    zipcode
+    Email
+    phone number 1
+    phone number 2 (optional)
+    military status (boolean)
+    militaryDate(if military is true)
+    driving license type
+    situation familiale: (celibataire, Fiancé, marié, divorcé, Veuf)
+    FatherName
+    FatherJob
+    MotherName
+    MotherJob
+    partner’s job (optional : if situation familiale == marié)
+    partner’s employee  (optional : if situation familiale == marié)
+    UrgencyFullName
+    UrgencyStatus
+    UrgencyPhoneNumber
+    #Child[]
+    #Formation[]
+    enseignement (boolean)
+    enseignementLequel (if enseignement == true)
+    #Stage[]
+    #Experience[]
+    Q1
+    Q2
+    Q3
+    Q4
+    Q5
+    Q6
+    Q7
+    Q8
+    smoking [beaucoup, occasionnellement, pas du tout]
+    #Score1
+    #Score2
+    Moyenne
+
+Child 
+    id
+    date
+    Place
+    school
+
+Formation
+    id
+    Etablissement
+    Diploma
+    GraduationYear
+
+Stage
+    id
+    Etablissemnts
+    Poste
+    Periode
+
+Experience
+    id
+    Societe
+    Poste
+    Missions
+    Duree
+    ConractType
+    Salary
+    Departure
+
+competance
+    outilInfWord
+    outilInExcel
+    outilInPP
+    LangAr
+    LangFr
+    LangAng
+    [Basique,Bonne, Excellente]
+
+Score
+    #user
+    Skills
+    SkillsRemarque
+    knowledge
+    knowledgeRemarque
+    TrainingDiplomas
+    TrainingDiplomasRemarque
+    Expertise
+    ExpertiseRemarque
+    Talents
+    TalentsRemarque
+    ProfessionalNetwork
+    ProfessionalNetworkRemarque
+    Experiences
+    ExperiencesRemarque
+    Projects
+    ProjectsRemarque
+    HumanQualities
+    HumanQualitiesRemarque
+    SalaryPresentation
+    SalaryPresentationRemarque
+    GeneralPresentation
+    GeneralPresentationRemarque
+    Capacity
+    CapacityRemarque
