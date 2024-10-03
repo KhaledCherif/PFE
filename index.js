@@ -1,6 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const dev = require("./router/dev");
+const dev = require("./routers/dev");
+const authRoutes = require("./routers/auth");
+
 require("dotenv").config();
 
 const app = express();
@@ -17,6 +19,7 @@ mongoose
   .catch((err) => console.error("MongoDB connection error:", err));
 
 app.use("/api/dev", dev);
+app.use("/api/auth", authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
