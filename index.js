@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const dev = require("./routers/dev");
+const user = require("./routers/user");
 const authRoutes = require("./routers/auth");
 
 require("dotenv").config();
@@ -11,16 +12,17 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 mongoose
-  .connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+    .connect(process.env.MONGODB_URI, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+    })
+    .then(() => console.log("MongoDB connected"))
+    .catch((err) => console.error("MongoDB connection error:", err));
 
 app.use("/api/dev", dev);
+app.use("/api/user", user);
 app.use("/api/auth", authRoutes);
 
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server is running on http://localhost:${PORT}`);
 });

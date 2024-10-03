@@ -23,7 +23,6 @@ const register = async (req, res) => {
             password: hashedPassword,
         });
 
-        const token = generateToken(user);
         res.status(201).json({ user, token });
     } catch (error) {
         res.status(500).json({ message: error.message });
