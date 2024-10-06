@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const dev = require("./routers/dev");
 const user = require("./routers/user");
 const authRoutes = require("./routers/auth");
+const jobOffer = require("./routers/jobOffer");
 
 require("dotenv").config();
 
@@ -22,6 +23,7 @@ mongoose
 app.use("/api/dev", dev);
 app.use("/api/user", user);
 app.use("/api/auth", authRoutes);
+app.use("/api/jobOffer", jobOffer);
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
