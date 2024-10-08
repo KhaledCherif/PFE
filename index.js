@@ -4,6 +4,7 @@ const dev = require("./routers/dev");
 const user = require("./routers/user");
 const authRoutes = require("./routers/auth");
 const jobOffer = require("./routers/jobOffer");
+const applicationRoutes = require("./routers/application");
 const cors = require("cors");
 
 require("dotenv").config();
@@ -27,6 +28,7 @@ app.use("/api/dev", dev);
 app.use("/api/user", user);
 app.use("/api/auth", authRoutes);
 app.use("/api/jobOffer", jobOffer);
+app.use("/api/application", applicationRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
