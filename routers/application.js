@@ -1,11 +1,12 @@
 const express = require("express");
 const router = express.Router();
 const {
-  createApplication,
-  getApplications,
-  getApplicationById,
-  updateApplication,
-  deleteApplication,
+    createApplication,
+    getApplications,
+    getApplicationById,
+    updateApplication,
+    deleteApplication,
+    getApplicationsByJobOfferId,
 } = require("../controller/application");
 const { protect } = require("../middleware/authMiddleware");
 
