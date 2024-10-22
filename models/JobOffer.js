@@ -7,6 +7,10 @@ const jobOfferSchema = new Schema(
         title: { type: String, required: true },
         numberOfPeopleWanted: { type: Number, required: true },
         applications: [{ type: Schema.Types.ObjectId, ref: "Application" }],
+        tags: {
+            type: [String],
+            enum: ["IIT", "ISB", "ISA", "NAU"],
+        },
     },
     { timestamps: true }
 );
