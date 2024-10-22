@@ -1,10 +1,10 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import Navbar from "../components/layout/Navbar";
-import Footer from "../components/layout/Footer";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import "../../assets/scss/login/loginform.scss"
+import Header from "../../components/login/header";
 
 const initialValues = {
   email: "",
@@ -50,58 +50,55 @@ const Login = () => {
   };
 
   return (
-    <div>
-      <Navbar />
-      <div className="d-flex justify-content-center align-items-center vh-100">
-        <div className="container mt-5" style={{ maxWidth: "400px" }}>
-          <h2>Login</h2>
+    <body className="background">
+      <Header/>
+      <div className="login-container">
+        <div className="login-form">
+          <h2>Sign in to your account</h2>
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
             {() => (
-              <Form className="form-contact contact_form">
-                <div className="form-group mb-3">
-                  <label htmlFor="email" className="form-label">
+              <Form >
+                  <label htmlFor="email">
                     Email
                   </label>
-                  <Field name="email" type="email" className="form-control" />
+                  <Field name="email" type="email" placeholder="Enter your email" />
                   <ErrorMessage
                     name="email"
                     component="div"
                     className="text-danger"
                   />
-                </div>
 
-                <div className="form-group mb-3">
-                  <label htmlFor="password" className="form-label">
+                  <label htmlFor="password" >
                     Password
                   </label>
                   <Field
                     name="password"
                     type="password"
-                    className="form-control"
+                    placeholder="Enter your password"
                   />
                   <ErrorMessage
                     name="password"
                     component="div"
                     className="text-danger"
                   />
-                </div>
-                <button type="submit" className="btn">
-                  Login
+
+                  <div className="forgot-password">
+                  <a href="/Forget">Forgot Password?</a>
+                  </div>
+
+                <button type="submit" className="login-button">
+                  Sign in
                 </button>
               </Form>
             )}
           </Formik>
-          <div className="mt-3">
-            <a href="/forgot-password">Forgot Password?</a>
-          </div>
         </div>
       </div>
-      <Footer />
-    </div>
+    </body>
   );
 };
 
