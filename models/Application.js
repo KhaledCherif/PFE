@@ -10,16 +10,16 @@ const applicationSchema = new Schema(
         },
         firstName: { type: String, required: true },
         lastName: { type: String, required: true },
-        nationality: { type: String, required: true },
-        birthDate: { type: Date, required: true },
-        birthPlace: { type: String, required: true },
-        CIN: { type: String, required: true },
+        nationality: { type: String },
+        birthDate: { type: Date },
+        birthPlace: { type: String },
+        CIN: { type: String },
         CINplace: { type: String },
         CINdate: { type: Date },
-        address: { type: String, required: true },
-        zipcode: { type: String, required: true },
+        address: { type: String },
+        zipcode: { type: String },
         email: { type: String, required: true },
-        phoneNumber1: { type: String, required: true },
+        phoneNumber1: { type: String },
         phoneNumber2: { type: String },
         militaryStatus: { type: Boolean },
         militaryDate: { type: Date },
@@ -34,15 +34,11 @@ const applicationSchema = new Schema(
         motherJob: { type: String },
         partnersJob: { type: String },
         partnersEmployee: { type: String },
-        urgencyFullName: { type: String, required: true },
+        urgencyFullName: { type: String },
         urgencyStatus: { type: String },
-        urgencyPhoneNumber: { type: String, required: true },
-        children: [{ type: Schema.Types.ObjectId, ref: "Child" }],
-        formations: [{ type: Schema.Types.ObjectId, ref: "Formation" }],
+        urgencyPhoneNumber: { type: String },
         enseignement: { type: Boolean },
         enseignementLequel: { type: String },
-        stages: [{ type: Schema.Types.ObjectId, ref: "Stage" }],
-        experiences: [{ type: Schema.Types.ObjectId, ref: "Experience" }],
         Q1: { type: String },
         Q2: { type: String },
         Q3: { type: String },
@@ -55,9 +51,46 @@ const applicationSchema = new Schema(
             type: String,
             enum: ["Beaucoup", "Occasionnellement", "Pas du tout"],
         },
+
+        word: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+        excel: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+        powerPoint: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+        arabe: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+        francais: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+        anglais: {
+            type: String,
+            enum: ["Basique", "Bonne", "Excellente"],
+        },
+
+        dateInterview: { type: Date },
+
+        status: { type: String },
+
+        motivationLettre: { type: String },
+
         score1: { type: Schema.Types.ObjectId, ref: "Score" },
         score2: { type: Schema.Types.ObjectId, ref: "Score" },
         moyenne: { type: Number },
+
+        stages: [{ type: Schema.Types.ObjectId, ref: "Stage" }],
+        formations: [{ type: Schema.Types.ObjectId, ref: "Formation" }],
+        children: [{ type: Schema.Types.ObjectId, ref: "Child" }],
+        experiences: [{ type: Schema.Types.ObjectId, ref: "Experience" }],
     },
     { timestamps: true }
 );

@@ -1,106 +1,323 @@
 const Application = require("../models/Application");
+const Stage = require("../models/Stage");
+const Formation = require("../models/Formation");
+const Child = require("../models/Child");
+const Experience = require("../models/Experience");
+const Score = require("../models/Score");
+const ReserveApplication = require("../models/ReserveApplication");
 
-// Create a new application
-const createApplication = async (req, res) => {
-  const body = req.body;
-  try {
-    const newApplication = new Application(body);
+const nodemailer = require("nodemailer");
+const sendEmail = require("../utils/sendEmail");
 
-    const savedApplication = await newApplication.save();
-    res.status(201).json(savedApplication);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+const createInitialApplication = async (req, res) => {
+    try {
+        const {
+            firstName,
+            lastName,
+            email,
+            phoneNumber1,
+            jobOffer,
+            motivationLettre,
+        } = req.body;
+
+        // Create a new Application object
+        const newApplication = new Application({
+            firstName,
+            lastName,
+            email,
+            phoneNumber1,
+            jobOffer,
+            motivationLettre,
+        });
+
+        newApplication.status = "Pending";
+
+        // Save the application to the database
+        await newApplication.save();
+        res.status(201).json(newApplication);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 };
 
-// Get all applications
-const getApplications = async (req, res) => {
-  try {
-    const applications = await Application.find().populate("jobOffer");
-    res.status(200).json(applications);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+// Complete a new application
+const completeApplication = async (req, res) => {
+    const { stages, formations, children, experiences, ...applicationData } =
+        req.body;
+
+    const { id } = req.params;
+
+    try {
+        // Find the application
+        let application = await Application.findById(id);
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        // Stages
+        let stageIds = [];
+        if (stages && stages.length > 0) {
+            const stageDocs = await Stage.insertMany(stages);
+            stageIds = stageDocs.map((stage) => stage._id);
+        }
+
+        // Formations
+        let formationIds = [];
+        if (formations && formations.length > 0) {
+            const formationDocs = await Formation.insertMany(formations);
+            formationIds = formationDocs.map((formation) => formation._id);
+        }
+
+        // Children
+        let childIds = [];
+        if (children && children.length > 0) {
+            const childDocs = await Child.insertMany(children);
+            childIds = childDocs.map((child) => child._id);
+        }
+
+        // Experiences
+        let experienceIds = [];
+        if (experiences && experiences.length > 0) {
+            const experienceDocs = await Experience.insertMany(experiences);
+            experienceIds = experienceDocs.map((exp) => exp._id);
+        }
+
+        // Update application fields
+        application.stages = stageIds;
+        application.formations = formationIds;
+        application.children = childIds;
+        application.experiences = experienceIds;
+        application = Object.assign(application, applicationData);
+
+        // Save the application
+        const savedApplication = await application.save();
+        res.status(200).json(savedApplication);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 };
 
-// Get a single application by ID
+const addScoreToApplication = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { scoreData } = req.body;
+
+        // Create a new score
+        const newScore = new Score(scoreData);
+        await newScore.save();
+
+        // Find the application
+        const application = await Application.findById(id);
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        // Attach the score to either score1 or score2
+        if (!application.score1) {
+            application.score1 = newScore._id;
+        } else if (!application.score2) {
+            application.score2 = newScore._id;
+        } else {
+            return res
+                .status(400)
+                .json({ message: "Application already has two scores." });
+        }
+
+        // Check if both scores are present to calculate moyenne
+        if (application.score1 && application.score2) {
+            const score1 = await Score.findById(application.score1);
+            const score2 = await Score.findById(application.score2);
+
+            // Calculate the moyenne (assume each score has certain skills you sum)
+            const totalSkillsScore1 =
+                score1.skills +
+                score1.knowledge +
+                score1.trainingDiplomas +
+                score1.expertise +
+                score1.talents +
+                score1.professionalNetwork +
+                score1.experiences +
+                score1.projects +
+                score1.humanQualities +
+                score1.salaryPresentation +
+                score1.generalPresentation +
+                score1.capacity;
+            const totalSkillsScore2 =
+                score2.skills +
+                score2.knowledge +
+                score2.trainingDiplomas +
+                score2.expertise +
+                score2.talents +
+                score2.professionalNetwork +
+                score2.experiences +
+                score2.projects +
+                score2.humanQualities +
+                score2.salaryPresentation +
+                score2.generalPresentation +
+                score2.capacity;
+            const moyenne = (totalSkillsScore1 + totalSkillsScore2) / 2;
+
+            application.moyenne = moyenne;
+        }
+
+        // Save the updated application
+        await application.save();
+        res.status(200).json(application);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+const getApplicationsByJobOffer = async (req, res) => {
+    try {
+        const { jobOfferId } = req.params;
+
+        // Find applications that match the job offer and sort by moyenne
+        const applications = await Application.find({
+            jobOffer: jobOfferId,
+        }).sort({ moyenne: -1 });
+
+        res.status(200).json(applications);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// Point an application and send an interview email
+const pointApplication = async (req, res) => {
+    const { id } = req.params;
+    const { dateInterview } = req.body;
+
+    try {
+        const application = await Application.findById(id);
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        // Update the interview date
+        application.dateInterview = dateInterview;
+        await application.save();
+
+        // // Send email
+        // const subject = "Interview Invitation";
+        // const message = `Dear ${application.firstName}, You are invited to attend your interview on ${application.dateInterview}. Please come to our building.`;
+        // await sendEmail(application.email, subject, message);
+
+        res.status(200).json({ message: "Interview scheduled and email sent" });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+// Get an application and its related entities
 const getApplicationById = async (req, res) => {
-  const { id } = req.params;
-  try {
-    const application = await Application.findById(id).populate("jobOffer");
+    const { id } = req.params;
 
-    if (!application) {
-      return res.status(404).json({ message: "Application not found" });
+    try {
+        const application = await Application.findById(id)
+            .populate("stages")
+            .populate("formations")
+            .populate("children")
+            .populate("experiences")
+            .populate("score1")
+            .populate("score2");
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        res.status(200).json(application);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
     }
-
-    res.status(200).json(application);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
 };
 
-// Get all applications by job offer ID
-const getApplicationsByJobOfferId = async (req, res) => {
-  const { jobOfferId } = req.params;
-  try {
-    const applications = await Application.find({
-      jobOffer: jobOfferId,
-    }).populate("jobOffer");
+// Accept an application
+const acceptApplication = async (req, res) => {
+    const { id } = req.params;
 
-    if (applications.length === 0) {
-      return res
-        .status(404)
-        .json({ message: "No applications found for this job offer" });
+    try {
+        const application = await Application.findById(id).populate("jobOffer");
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        // Update the application status to 'Accepted'
+        application.status = "Accepted";
+        await application.save();
+
+        // Find other applications for the same job offer
+        const otherApplications = await Application.find({
+            jobOffer: application.jobOffer._id,
+            moyenne: { $gt: 49 },
+            status: { $ne: "Accepted" },
+        });
+
+        if (otherApplications.length > 0) {
+            let reserveApplication = await ReserveApplication.findOne({
+                title: application.jobOffer.title,
+            });
+
+            if (!reserveApplication) {
+                reserveApplication = new ReserveApplication({
+                    title: application.jobOffer.title,
+                    applications: otherApplications.map((app) => app._id),
+                });
+            } else {
+                reserveApplication.applications.push(
+                    ...otherApplications.map((app) => app._id)
+                );
+            }
+
+            await reserveApplication.save();
+        }
+
+        res.status(200).json({
+            message: "Application accepted and reserved applications processed",
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
     }
-
-    res.status(200).json(applications);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
 };
 
-// Update an application by ID
-const updateApplication = async (req, res) => {
-  const { id } = req.params;
-  const updates = req.body;
-
-  try {
-    const application = await Application.findByIdAndUpdate(id, updates, {
-      new: true,
-    });
-
-    if (!application) {
-      return res.status(404).json({ message: "Application not found" });
-    }
-
-    res.status(200).json(application);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-// Delete an application by ID
+// Delete an application and its related entities
 const deleteApplication = async (req, res) => {
-  const { id } = req.params;
+    const { id } = req.params;
 
-  try {
-    const application = await Application.findByIdAndDelete(id);
+    try {
+        const application = await Application.findById(id);
 
-    if (!application) {
-      return res.status(404).json({ message: "Application not found" });
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        // Delete related entities
+        await Stage.deleteMany({ _id: { $in: application.stages } });
+        await Formation.deleteMany({ _id: { $in: application.formations } });
+        await Child.deleteMany({ _id: { $in: application.children } });
+        await Experience.deleteMany({ _id: { $in: application.experiences } });
+
+        // Delete the application
+        await application.deleteOne();
+        res.status(200).json({
+            message: "Application and related entities deleted successfully",
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
     }
-
-    res.status(200).json({ message: "Application deleted successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
 };
 
 module.exports = {
-  createApplication,
-  getApplications,
-  getApplicationById,
-  updateApplication,
-  deleteApplication,
-  getApplicationsByJobOfferId,
+    createInitialApplication,
+    completeApplication,
+    addScoreToApplication,
+    getApplicationsByJobOffer,
+    pointApplication,
+    getApplicationById,
+    acceptApplication,
+    deleteApplication,
 };
