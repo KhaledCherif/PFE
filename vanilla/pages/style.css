@@ -1,0 +1,180 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-image: url('../assets/background.PNG');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+/* Header Styling */
+.header {
+  width: 100%;
+  background-color: #004080;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.university-title {
+  width: 250px;
+    /* height: 70px; */
+  margin-bottom: 10px;
+  margin-right: 150px;  
+}
+
+.logo-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  margin: 5px;
+}
+
+/* Login Container Styling */
+.login-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+  margin: 20px 0;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #004080;
+}
+
+.login-form label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: #004080;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #ffc107;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: #e0a800;
+  transition: 0.3s;
+}
+
+/* Footer Styling */
+.footer-section {
+  width: 100%;
+  background-color: #004080;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logo-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.university-logos {
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.inspire-logo {
+  height: 40px;
+  margin-top: 10px;
+}
+@media screen and (max-width: 768px) {
+
+
+  .logo {
+    height: 35px;
+  }
+
+  .login-container {
+    padding: 10px;
+  }
+
+  .footer-section {
+    width: 90%;
+    padding: 15px;
+}
+
+.footer-logos {
+    flex-direction: column;
+}
+
+.logo-set img, .additional-logos img {
+    height: 40px;
+}
+
+.university-title {
+    width: 80%;
+    margin-right: 0px;
+}
+
+.inspire-text img {
+    height: 35px;
+}
+}

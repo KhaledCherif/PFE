@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Internal Users - Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+
+    <style>
+        /* Sidebar styling */
+        .sidebar {
+            background-color: #003366;
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1030;
+        }
+
+        .sidebar img {
+            max-width: 80%;
+            margin: 20px auto;
+        }
+
+        .sidebar h4, .sidebar p {
+            text-align: center;
+            margin: 0;
+        }
+
+        .sidebar .nav-link {
+            color: white;
+            padding: 10px 20px;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #00509e;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 15px;
+            background-color: #00224f;
+        }
+
+        .sidebar-footer button {
+            background-color: #ffc107;
+            width: 100%;
+            color: black;
+            padding: 10px;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 20px;
+            transition: margin-left 0.3s;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: absolute;
+                width: 250px;
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+            }
+        }
+
+        /* Top navbar styling */
+        .navbar {
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+        }
+
+        .navbar input {
+            width: 100%;
+        }
+
+        .btn-info {
+            background-color: #ffc107;
+            border: none;
+            color: black;
+        }
+
+        .btn-custom {
+            background-color: #ffc107;
+            color: black;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: #ffba00;
+        }
+
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Toggle button for small screens */
+        .toggle-sidebar {
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .toggle-sidebar {
+                display: block;
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                z-index: 1040;
+            }
+
+            .navbar input {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Toggle Button for Sidebar -->
+<button class="btn btn-info toggle-sidebar" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
+
+<div class="d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <img src="../assets/Sans-titre-55_Plan-de-travail-1.png" alt="University Logo">
+        <h4>SuperAdmin</h4>
+        <p>example@email.com</p>
+        <hr class="bg-white">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="fas fa-users"></i> Internal Users</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-toggle="modal" data-target="#settingsModal"><i class="fas fa-cog"></i> Settings</a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-warning"><i class="fas fa-power-off"></i> Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content w-100">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-light shadow d-flex align-items-center justify-content-between">
+            <input class="form-control mr-sm-2 mb-2" type="search" placeholder="Search users by Email or name" aria-label="Search">
+            <button class="btn btn-info my-2 my-sm-0 mb-2" type="button" data-toggle="modal" data-target="#addUserModal">
+                <i class="fas fa-plus"></i> Add User
+            </button>
+        </nav>
+
+        <!-- User Table -->
+        <div class="container-fluid mt-4">
+            <h3 class="mb-4"><i class="fas fa-user"></i> Internal Users</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Name <i class="fas fa-sort"></i></th>
+                            <th>Email <i class="fas fa-sort"></i></th>
+                            <th>Date added <i class="fas fa-sort"></i></th>
+                            <th>Status <i class="fas fa-sort"></i></th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Khaled Cherif</td>
+                            <td>cherifkhaled23@gmail.com</td>
+                            <td>20-10-2024</td>
+                            <td>Active</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#editUserModal"><i class="fas fa-cog"></i></button>
+                                <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#deleteUserModal"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1" role="dialog" aria-labelledby="addUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addUserModalLabel">Create a New User</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Status:</label><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="status" id="active" value="active">
+                            <label class="form-check-label" for="active">Active</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="status" id="inactive" value="inactive">
+                            <label class="form-check-label" for="inactive">Inactive</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password:</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-custom">Create New User</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal with Accordion -->
+<div class="modal fade" id="editUserModal" tabindex="-1" role="dialog" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editUserModalLabel">Settings</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Accordion -->
+                <div class="accordion" id="settingsAccordion">
+                    <!-- Change Email Section -->
+                    <div class="card">
+                        <div class="card-header" id="headingEmail">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseEmail" aria-expanded="true" aria-controls="collapseEmail">
+                                    Change Email
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="collapseEmail" class="collapse show" aria-labelledby="headingEmail" data-parent="#settingsAccordion">
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="newEmail">New Email:</label>
+                                        <input type="email" class="form-control" id="newEmail" placeholder="Enter new email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="emailPassword">Password:</label>
+                                        <input type="password" class="form-control" id="emailPassword" placeholder="Enter password">
+                                    </div>
+                                    <button type="button" class="btn btn-custom">Confirm</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Change Password Section -->
+                    <div class="card">
+                        <div class="card-header" id="headingPassword">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapsePassword" aria-expanded="false" aria-controls="collapsePassword">
+                                    Change Password
+                                </button>
+                            </h2>
+                        </div>
+                        <div id="collapsePassword" class="collapse" aria-labelledby="headingPassword" data-parent="#settingsAccordion">
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="oldPassword">Old Password:</label>
+                                        <input type="password" class="form-control" id="oldPassword" placeholder="Enter old password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="newPassword">New Password:</label>
+                                        <input type="password" class="form-control" id="newPassword" placeholder="Enter new password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirmNewPassword">Confirm New Password:</label>
+                                        <input type="password" class="form-control" id="confirmNewPassword" placeholder="Confirm new password">
+                                    </div>
+                                    <button type="button" class="btn btn-custom">Confirm</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete User Modal -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1" role="dialog" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteUserModalLabel">Delete User</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this user?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger">Yes, Delete</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No, Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Sidebar Toggle -->
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('active');
+    }
+</script>
+
+<!-- Bootstrap and jQuery -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
