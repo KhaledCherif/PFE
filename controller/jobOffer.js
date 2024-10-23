@@ -2,7 +2,8 @@ const JobOffer = require("../models/JobOffer");
 
 // Create a new job offer
 const createJobOffer = async (req, res) => {
-    const { user, title, numberOfPeopleWanted, tags } = req.body;
+    const { user, title, numberOfPeopleWanted, tags, description, endDate } =
+        req.body;
 
     try {
         const newJobOffer = new JobOffer({
@@ -10,6 +11,8 @@ const createJobOffer = async (req, res) => {
             title,
             numberOfPeopleWanted,
             tags,
+            description,
+            endDate,
         });
 
         const savedJobOffer = await newJobOffer.save();

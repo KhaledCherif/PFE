@@ -7,8 +7,6 @@ const userSchema = new Schema(
         prename: { type: String, required: true },
         password: { type: String, required: true },
         email: { type: String, unique: true, required: true },
-        date: { type: Date },
-        adresse: { type: String },
         role: { type: String, enum: ["Admin", "Rh"], default: "Rh" },
         isActive: { type: Boolean, default: true },
         isChanged: { type: Boolean, default: false },

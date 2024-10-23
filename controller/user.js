@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 
 const createUser = async (req, res) => {
     try {
-        const { name, prename, password, email, date, adresse } = req.body;
+        const { name, prename, password, email } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -12,8 +12,6 @@ const createUser = async (req, res) => {
             prename,
             password: hashedPassword,
             email,
-            date,
-            adresse,
             role: "Rh",
         });
 

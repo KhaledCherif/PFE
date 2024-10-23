@@ -11,6 +11,12 @@ const jobOfferSchema = new Schema(
             type: [String],
             enum: ["IIT", "ISB", "ISA", "NAU"],
         },
+        description: {
+            type: String,
+            required: true,
+            default: "",
+        },
+        endDate: { type: Date, required: true },
     },
     { timestamps: true }
 );
