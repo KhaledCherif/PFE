@@ -52,13 +52,13 @@ const login = async (req, res) => {
 
         const token = generateToken(user);
 
-        if (user.isChanged) {
-            res.status(200).json({ user, token });
-        }
-        res.status(400).json({
-            message: "Password must be changed",
-            token,
-        });
+        res.status(200).json({ user, token });
+        // if (user.isChanged) {
+        // }
+        // res.status(400).json({
+        //     message: "Password must be changed",
+        //     token,
+        // });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

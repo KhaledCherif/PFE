@@ -9,7 +9,7 @@ const {
 } = require("../controller/jobOffer");
 const { protect } = require("../middleware/authMiddleware");
 
-// router.use(protect);
+router.use(protect);
 
 router.post("/", createJobOffer);
 router.get("/", getJobOffers);
