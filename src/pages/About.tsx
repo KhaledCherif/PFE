@@ -1,14 +1,14 @@
 import Footer from "../components/layout/Footer";
-import Navbar from "../components/layout/Navbar";
+import SideNav from "../components/layout/SideNav";
 
 const About = () => {
-  return (
-    <>
-      <Navbar />
-      About
-      <Footer />
-    </>
-  );
+    return (
+        <>
+            <SideNav />
+            About
+            <Footer />
+        </>
+    );
 };
 
 export default About;

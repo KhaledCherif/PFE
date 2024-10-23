@@ -1,14 +1,14 @@
 import Footer from "../components/layout/Footer";
-import Navbar from "../components/layout/Navbar";
+import SideNav from "../components/layout/SideNav";
 
 const Contact = () => {
-  return (
-    <>
-      <Navbar />
-      Contact
-      <Footer />
-    </>
-  );
+    return (
+        <>
+            <SideNav />
+            Contact
+            <Footer />
+        </>
+    );
 };
 
 export default Contact;

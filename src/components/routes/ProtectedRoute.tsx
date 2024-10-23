@@ -4,21 +4,21 @@ import { useAuth } from "../../context/AuthContext";
 import Loading from "../layout/Loading";
 
 interface ProtectedRouteProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { auth, loading } = useAuth();
+    const { auth, loading } = useAuth();
 
-  if (loading) {
-    return <Loading />;
-  }
+    if (loading) {
+        return <Loading />;
+    }
 
-  if (!auth.token) {
-    return <Navigate to="/" />;
-  }
+    if (!auth.token) {
+        return <Navigate to="/login" />;
+    }
 
-  return <>{children}</>;
+    return <>{children}</>;
 };
 
 export default ProtectedRoute;

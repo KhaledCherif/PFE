@@ -15,9 +15,8 @@ const App = () => {
         <AuthProvider>
             <Router>
                 <Routes>
-                    <Route path="/" element={<Home />} />
                     <Route path="/login" element={<Login />} />
-                    <Route path="/forget" element={<Forget/>} />
+                    <Route path="/forget" element={<Forget />} />
 
                     <Route
                         path="/dashboard"

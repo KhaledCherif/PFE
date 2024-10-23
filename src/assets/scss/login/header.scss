@@ -1,11 +1,11 @@
 .footer-section {
     width: 100vw;
     background-color: #004080;
-    height: 20vh; /* Height of the footer section */
-    max-height: 20vh;
+    height: 10vh; /* Height of the footer section */
+    max-height: 10vh;
     z-index: 1;
     display: flex; /* Make the footer a flex container */
-    align-items: center; /* Center items vertically */
+    align-items: end; /* Center items vertically */
 }
 
 .footer-content {
@@ -18,8 +18,8 @@
 
 /* University title logo */
 .university-title {
-    width: 20vw; /* Width for the university title logo */
-    height: 15vh; /* Keep aspect ratio */
+    width: 10vw; /* Width for the university title logo */
+    height: 10vh; /* Keep aspect ratio */
     margin-right: auto; /* Push the logo set to the right */
     margin-left: 5vw;
     z-index: 2;
@@ -33,37 +33,34 @@
 }
 
 .logo {
-    height: 10vh; /* Height of images */
-    width:  10vw; /* Width of images */
+    height: 5vh; /* Height of images */
+    width: 5vw; /* Width of images */
 }
 
 @media (max-width: 1200px) {
     .footer-section {
-      height: 30vh; /* Height of the footer section under 1200px */
+        height: 30vh; /* Height of the footer section under 1200px */
     }
-  
+
     .footer-content {
-      flex-direction: column; /* Stack items vertically */
-      align-items: center; /* Center elements horizontally */
-      padding: 5vh 5vw; /* Add horizontal padding for better spacing */
-
+        flex-direction: column; /* Stack items vertically */
+        align-items: center; /* Center elements horizontally */
+        padding: 5vh 5vw; /* Add horizontal padding for better spacing */
     }
-  
+
     .university-title {
-      width: 60vw; /* Width for the university title logo */
-      height: 20vh; /* Height for the university title logo */
-      margin-left: 15vw;
-      margin-top: -2vh;
-      margin-bottom: 0;
-      
+        width: 60vw; /* Width for the university title logo */
+        height: 20vh; /* Height for the university title logo */
+        margin-left: 15vw;
+        margin-top: -2vh;
+        margin-bottom: 0;
+    }
 
-}
-  
     .logo-set {
-      display: none;
+        display: none;
     }
-  
+
     .logo {
-    display: none;
+        display: none;
     }
-  }
+}

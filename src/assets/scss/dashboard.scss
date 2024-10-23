@@ -1,0 +1,67 @@
+.dashboard {
+    display: flex;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    width: 100%;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 28px;
+    color: #004080;
+    margin-bottom: 20px;
+}
+
+.job-offers-list {
+    list-style: none;
+    padding: 0;
+}
+
+.job-offer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.offer-title {
+    font-size: 18px;
+    color: #004080;
+}
+
+.offer-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.create-button {
+    background-color: #ffc107;
+}
+
+.update-button {
+    background-color: #007bff;
+}
+
+.delete-button {
+    background-color: #dc3545;
+}
+
+.action-button:hover {
+    opacity: 0.9;
+}
