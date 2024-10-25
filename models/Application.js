@@ -3,6 +3,7 @@ const { Schema } = mongoose;
 
 const applicationSchema = new Schema(
     {
+        dateInterview: { type: Date },
         jobOffer: {
             type: Schema.Types.ObjectId,
             ref: "JobOffer",
@@ -10,6 +11,10 @@ const applicationSchema = new Schema(
         },
         firstName: { type: String, required: true },
         lastName: { type: String, required: true },
+        email: { type: String, required: true },
+        phoneNumber1: { type: String },
+        motivationLettre: { type: String },
+
         nationality: { type: String },
         birthDate: { type: Date },
         birthPlace: { type: String },
@@ -18,8 +23,6 @@ const applicationSchema = new Schema(
         CINdate: { type: Date },
         address: { type: String },
         zipcode: { type: String },
-        email: { type: String, required: true },
-        phoneNumber1: { type: String },
         phoneNumber2: { type: String },
         militaryStatus: { type: Boolean },
         militaryDate: { type: Date },
@@ -77,11 +80,7 @@ const applicationSchema = new Schema(
             enum: ["Basique", "Bonne", "Excellente"],
         },
 
-        dateInterview: { type: Date },
-
         status: { type: String },
-
-        motivationLettre: { type: String },
 
         score1: { type: Schema.Types.ObjectId, ref: "Score" },
         score2: { type: Schema.Types.ObjectId, ref: "Score" },

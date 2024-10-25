@@ -174,7 +174,6 @@ const getApplicationsByJobOffer = async (req, res) => {
     try {
         const { jobOfferId } = req.params;
 
-        // Find applications that match the job offer and sort by moyenne
         const applications = await Application.find({
             jobOffer: jobOfferId,
         }).sort({ moyenne: -1 });
@@ -188,7 +187,7 @@ const getApplicationsByJobOffer = async (req, res) => {
 // Point an application and send an interview email
 const pointApplication = async (req, res) => {
     const { id } = req.params;
-    const { dateInterview } = req.body;
+    const { date } = req.body;
 
     try {
         const application = await Application.findById(id);
@@ -198,15 +197,18 @@ const pointApplication = async (req, res) => {
         }
 
         // Update the interview date
-        application.dateInterview = dateInterview;
-        await application.save();
+        application.dateInterview = date;
+        const savedApplication = await application.save();
 
         // // Send email
         // const subject = "Interview Invitation";
         // const message = `Dear ${application.firstName}, You are invited to attend your interview on ${application.dateInterview}. Please come to our building.`;
         // await sendEmail(application.email, subject, message);
 
-        res.status(200).json({ message: "Interview scheduled and email sent" });
+        res.status(200).json({
+            message: "Interview scheduled and email sent",
+            date,
+        });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

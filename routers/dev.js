@@ -8,7 +8,7 @@ const router = express.Router();
 // });
 
 router.get("/", (_, res) => {
-  res.status(200).json({ message: "dev" });
+    res.status(200).json({ message: "dev" });
 });
 
 module.exports = router;

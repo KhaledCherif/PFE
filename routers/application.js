@@ -12,13 +12,13 @@ const {
 } = require("../controller/application");
 const { protect } = require("../middleware/authMiddleware");
 
-router.use(protect);
+// router.use(protect);
 
 // Create application with minimal fields
 router.post("/initial", createInitialApplication);
 
 // Complete application with all fields
-router.post("/:id", completeApplication);
+router.put("/:id", completeApplication);
 
 // Add score to application and update moyenne
 router.put("/:id/scores", addScoreToApplication);
