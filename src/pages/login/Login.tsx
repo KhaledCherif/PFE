@@ -36,8 +36,9 @@ const Login = () => {
             );
             const data = await response.data;
             const { token, user } = data;
+            console.log(token);
             login(token, user);
-            navigate("/dashboard");
+            navigate("/publicOffers");
         } catch (error: any) {
             if (
                 error.response &&

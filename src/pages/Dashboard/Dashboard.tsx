@@ -1,72 +1,283 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogActions,
+    TextField,
+    RadioGroup,
+    FormControlLabel,
+    Radio,
+    Button,
+    Container,
+    Card,
+    CardContent,
+    Box,
+    Grid,
+    Typography,
+} from "@mui/material";
 import SideNav from "../../components/layout/SideNav";
 import Header from "../../components/login/header";
-import "../../assets/scss/dashboard.scss";
-
-const jobOffersData = [
-    { id: 1, title: "Software Engineer" },
-    { id: 2, title: "Product Manager" },
-    { id: 3, title: "UX Designer" },
-];
+import CreateOffer from "../../pages/Dashboard/CreateOffer";
+import axios from "axios";
 
 const Dashboard = () => {
-    const [jobOffers, setJobOffers] = useState(jobOffersData);
+    const [jobOffers, setJobOffers] = useState([
+        {
+            _id: 0,
+            title: "",
+            description: "",
+            numberOfPeopleWanted: 0,
+            tags: [],
+        },
+    ]);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [editFirstDialogOpen, setEditFirstDialogOpen] = useState(false);
 
-    const handleCreate = () => {
-        // Handle creating a new job offer
-        alert("Create new job offer");
+    const [currentOffer, setCurrentOffer] = useState({
+        _id: 0,
+        title: "",
+        description: "",
+        numberOfPeopleWanted: "",
+        tags: [],
+    });
+
+    const navigate = useNavigate();
+
+    const fetchJobOffers = async () => {
+        try {
+            const response = await axios.get(
+                "http://localhost:3000/api/jobOffer"
+            );
+            setJobOffers(response.data);
+        } catch (error) {
+            console.error("Error fetching job offers:", error);
+        }
     };
 
-    const handleUpdate = (id: number) => {
-        // Handle updating the job offer
-        alert(`Update job offer ${id}`);
+    useEffect(() => {
+        fetchJobOffers();
+    }, []);
+
+    const handleView = (id: number) => {
+        navigate(`/jobOffer/${id}`);
     };
 
-    const handleDelete = (id: number) => {
-        // Handle deleting the job offer
-        setJobOffers(jobOffers.filter((offer) => offer.id !== id));
-        alert(`Deleted job offer ${id}`);
+    const handleEdit = (offer: any) => {
+        setCurrentOffer(offer); // Set the current offer to be edited
+        setEditDialogOpen(true); // Open the dialog
+    };
+
+    const handleTagChange = (event: any) => {
+        const selectedTag = event.target.value;
+        setCurrentOffer((prev) => ({
+            ...prev,
+            tags: [...prev.tags, selectedTag],
+        }));
+    };
+
+    const handleSave = async () => {
+        try {
+            await axios.put(
+                `http://localhost:3000/api/jobOffer/${currentOffer._id}`,
+                currentOffer
+            );
+            setEditDialogOpen(false);
+            fetchJobOffers();
+        } catch (error) {
+            console.error("Error updating job offer:", error);
+        }
     };
 
     return (
         <>
-            <SideNav />
-            <div className="dashboard">
-                <main className="main-content">
-                    <h1 className="page-title">Job Offers</h1>
-
-                    <ul className="job-offers-list">
+            <Container style={{ display: "flex", flexDirection: "column" }}>
+                <Typography variant="h4" gutterBottom>
+                    Job Offers
+                </Typography>
+                <SideNav />
+                <Button
+                    size="small"
+                    variant="contained"
+                    color="secondary"
+                    sx={{
+                        margin: "30px",
+                    }}
+                    onClick={() => {
+                        setEditFirstDialogOpen(true);
+                    }}
+                >
+                    Create
+                </Button>
+                <Container
+                    maxWidth="lg"
+                    sx={{ display: "flex", justifyContent: "center" }}
+                >
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "100%",
+                            gap: "20px",
+                        }}
+                    >
                         {jobOffers.map((offer) => (
-                            <li key={offer.id} className="job-offer-item">
-                                <span className="offer-title">
-                                    {offer.title}
-                                </span>
-                                <div className="offer-actions">
-                                    <button
-                                        className="action-button create-button"
-                                        onClick={handleCreate}
-                                    >
-                                        Create
-                                    </button>
-                                    <button
-                                        className="action-button update-button"
-                                        onClick={() => handleUpdate(offer.id)}
-                                    >
-                                        Update
-                                    </button>
-                                    <button
-                                        className="action-button delete-button"
-                                        onClick={() => handleDelete(offer.id)}
-                                    >
-                                        Delete
-                                    </button>
-                                </div>
-                            </li>
+                            <Grid item xs={12} sm={6} md={4} key={offer._id}>
+                                <Card>
+                                    <CardContent>
+                                        <Typography variant="h4">
+                                            {offer.title}
+                                        </Typography>
+                                        {offer.description ? (
+                                            <Typography variant="body2">
+                                                {offer.description}
+                                            </Typography>
+                                        ) : (
+                                            <Typography
+                                                variant="body2"
+                                                color="textSecondary"
+                                            >
+                                                No description available
+                                            </Typography>
+                                        )}
+                                        <Typography
+                                            variant="caption"
+                                            display="block"
+                                            gutterBottom
+                                        >
+                                            People wanted:{" "}
+                                            {offer.numberOfPeopleWanted}
+                                        </Typography>
+                                        {offer.tags &&
+                                            offer.tags.map((tag, index) => (
+                                                <Typography
+                                                    variant="caption"
+                                                    display="block"
+                                                    gutterBottom
+                                                >
+                                                    {offer.tags[index]}
+                                                </Typography>
+                                            ))}
+                                        <div
+                                            style={{
+                                                display: "flex",
+                                                justifyContent: "flex-end",
+                                                marginTop: "10px",
+                                            }}
+                                        >
+                                            <Button
+                                                size="small"
+                                                color="primary"
+                                                onClick={() =>
+                                                    handleView(offer._id)
+                                                }
+                                            >
+                                                View
+                                            </Button>
+                                            <Button
+                                                size="small"
+                                                color="secondary"
+                                                onClick={() => {
+                                                    handleEdit(offer);
+                                                }}
+                                            >
+                                                Edit
+                                            </Button>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </Grid>
                         ))}
-                    </ul>
-                </main>
-            </div>
-            <Header />
+                    </Box>
+                </Container>
+            </Container>
+            <footer>
+                <Header />
+            </footer>
+
+            <Dialog
+                open={editDialogOpen}
+                onClose={() => setEditDialogOpen(false)}
+            >
+                <DialogTitle>Edit Job Offer</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="Title"
+                        fullWidth
+                        value={currentOffer.title}
+                        onChange={(e) =>
+                            setCurrentOffer({
+                                ...currentOffer,
+                                title: e.target.value,
+                            })
+                        }
+                        margin="dense"
+                    />
+                    <TextField
+                        label="Description"
+                        fullWidth
+                        multiline
+                        value={currentOffer.description}
+                        onChange={(e) =>
+                            setCurrentOffer({
+                                ...currentOffer,
+                                description: e.target.value,
+                            })
+                        }
+                        margin="dense"
+                    />
+                    <TextField
+                        label="Number of People Wanted"
+                        fullWidth
+                        type="number"
+                        value={currentOffer.numberOfPeopleWanted}
+                        onChange={(e) =>
+                            setCurrentOffer({
+                                ...currentOffer,
+                                numberOfPeopleWanted: e.target.value,
+                            })
+                        }
+                        margin="dense"
+                    />
+                    <RadioGroup
+                        value={currentOffer.tags}
+                        onChange={handleTagChange}
+                    >
+                        {["IIT", "ISB", "ISA", "NAU"].map((tag) => (
+                            <FormControlLabel
+                                key={tag}
+                                value={tag}
+                                control={<Radio />}
+                                label={tag}
+                            />
+                        ))}
+                    </RadioGroup>
+                    <Grid item xs={12}>
+                        <Button
+                            color="primary"
+                            variant="contained"
+                            fullWidth
+                            onClick={handleSave}
+                        >
+                            Confirm
+                        </Button>
+                    </Grid>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog
+                open={editFirstDialogOpen}
+                onClose={() => setEditFirstDialogOpen(false)}
+            >
+                <DialogTitle>Create Job Offer</DialogTitle>
+                <DialogContent>
+                    <CreateOffer
+                        setEditFirstDialogOpen={setEditFirstDialogOpen}
+                    />
+                </DialogContent>
+                <DialogActions></DialogActions>
+            </Dialog>
         </>
     );
 };
