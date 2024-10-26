@@ -43,7 +43,7 @@ const AuthLogin = ({ title, subtitle, subtext, login }: LoginType) => {
       });
       const { token, user } = response.data;
       login(token, user);
-      navigate("/publicOffers");
+      navigate("/dashboard");
     } catch (error: any) {
       if (
         error.response &&

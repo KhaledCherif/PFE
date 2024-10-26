@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import {
   Card,
@@ -10,21 +10,15 @@ import {
   ListItem,
   ListItemText,
   Button,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   TextField,
-  IconButton,
-  FormControl,
   FormControlLabel,
   Checkbox,
-  InputLabel,
   MenuItem,
   Select,
+  Container,
 } from "@mui/material";
 import axios from "axios";
-import { baseUrl } from "../../constant";
+import { baseUrl } from "../../../constant";
 
 const CompleteApplication = () => {
   const { id } = useParams();
@@ -139,7 +133,7 @@ const CompleteApplication = () => {
   };
 
   return (
-    <div>
+    <Container>
       <h2>Complete Application</h2>
       <Card>
         <CardContent>
@@ -325,120 +319,97 @@ const CompleteApplication = () => {
         </CardContent>
       </Card>
 
-      <Button variant="contained" onClick={() => setOpen(true)}>
-        Fill Application
-      </Button>
-
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        maxWidth="md"
+      <TextField
         fullWidth
-      >
-        <DialogTitle>Fill Application Details</DialogTitle>
-        <DialogContent>
-          <TextField
-            fullWidth
-            label="Nationality"
-            value={formData.nationality}
-            onChange={(e) => handleFieldChange("nationality", e.target.value)}
-          />
-          <TextField
-            fullWidth
-            label="Birth Date"
-            type="date"
-            value={formData.birthDate}
-            onChange={(e) => handleFieldChange("birthDate", e.target.value)}
-            InputLabelProps={{ shrink: true }}
-          />
-          <TextField
-            fullWidth
-            label="Birth Place"
-            value={formData.birthPlace}
-            onChange={(e) => handleFieldChange("birthPlace", e.target.value)}
-          />
-          {/* Add more fields similarly */}
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={formData.militaryStatus}
-                onChange={(e) =>
-                  handleFieldChange("militaryStatus", e.target.checked)
-                }
-              />
+        label="Nationality"
+        value={formData.nationality}
+        onChange={(e) => handleFieldChange("nationality", e.target.value)}
+      />
+      <TextField
+        fullWidth
+        label="Birth Date"
+        type="date"
+        value={formData.birthDate}
+        onChange={(e) => handleFieldChange("birthDate", e.target.value)}
+        InputLabelProps={{ shrink: true }}
+      />
+      <TextField
+        fullWidth
+        label="Birth Place"
+        value={formData.birthPlace}
+        onChange={(e) => handleFieldChange("birthPlace", e.target.value)}
+      />
+      {/* Add more fields similarly */}
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={formData.militaryStatus}
+            onChange={(e) =>
+              handleFieldChange("militaryStatus", e.target.checked)
             }
-            label="Military Status"
+          />
+        }
+        label="Military Status"
+      />
+      <TextField
+        fullWidth
+        label="Military Date"
+        type="date"
+        value={formData.militaryDate}
+        onChange={(e) => handleFieldChange("militaryDate", e.target.value)}
+        InputLabelProps={{ shrink: true }}
+      />
+      {/* Family and urgency details */}
+      <TextField
+        fullWidth
+        label="Father's Name"
+        value={formData.fatherName}
+        onChange={(e) => handleFieldChange("fatherName", e.target.value)}
+      />
+      <TextField
+        fullWidth
+        label="Mother's Name"
+        value={formData.motherName}
+        onChange={(e) => handleFieldChange("motherName", e.target.value)}
+      />
+      {/* Add fields for skills */}
+      <Select
+        fullWidth
+        label="Excel Skill Level"
+        value={formData.excel}
+        onChange={(e) => handleFieldChange("excel", e.target.value)}
+      >
+        <MenuItem value="Basique">Basique</MenuItem>
+        <MenuItem value="Bonne">Bonne</MenuItem>
+        <MenuItem value="Excellente">Excellente</MenuItem>
+      </Select>
+      <Button onClick={() => handleAddItem("stages")}>Add Stage</Button>
+      {formData.stages.map((stage, index) => (
+        <div key={index}>
+          <TextField
+            fullWidth
+            label="Stage Establishment"
+            value={stage.etablissemnt || ""}
+            onChange={(e) =>
+              handleItemChange("stages", index, "etablissemnt", e.target.value)
+            }
           />
           <TextField
             fullWidth
-            label="Military Date"
-            type="date"
-            value={formData.militaryDate}
-            onChange={(e) => handleFieldChange("militaryDate", e.target.value)}
-            InputLabelProps={{ shrink: true }}
+            label="Stage Position"
+            value={stage.poste || ""}
+            onChange={(e) =>
+              handleItemChange("stages", index, "poste", e.target.value)
+            }
           />
-          {/* Family and urgency details */}
-          <TextField
-            fullWidth
-            label="Father's Name"
-            value={formData.fatherName}
-            onChange={(e) => handleFieldChange("fatherName", e.target.value)}
-          />
-          <TextField
-            fullWidth
-            label="Mother's Name"
-            value={formData.motherName}
-            onChange={(e) => handleFieldChange("motherName", e.target.value)}
-          />
-          {/* Add fields for skills */}
-          <Select
-            fullWidth
-            label="Excel Skill Level"
-            value={formData.excel}
-            onChange={(e) => handleFieldChange("excel", e.target.value)}
-          >
-            <MenuItem value="Basique">Basique</MenuItem>
-            <MenuItem value="Bonne">Bonne</MenuItem>
-            <MenuItem value="Excellente">Excellente</MenuItem>
-          </Select>
-          {/* Repeat similar Select for Word, PowerPoint, etc. */}
-          {/* Add fields for children, stages, formations, experiences */}
-          <Button onClick={() => handleAddItem("stages")}>Add Stage</Button>
-          {formData.stages.map((stage, index) => (
-            <div key={index}>
-              <TextField
-                fullWidth
-                label="Stage Establishment"
-                value={stage.etablissemnt || ""}
-                onChange={(e) =>
-                  handleItemChange(
-                    "stages",
-                    index,
-                    "etablissemnt",
-                    e.target.value
-                  )
-                }
-              />
-              <TextField
-                fullWidth
-                label="Stage Position"
-                value={stage.poste || ""}
-                onChange={(e) =>
-                  handleItemChange("stages", index, "poste", e.target.value)
-                }
-              />
-              {/* Similarly add more fields for each sub-item */}
-            </div>
-          ))}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
-          <Button onClick={handleSubmit} variant="contained">
-            Submit
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </div>
+          {/* Similarly add more fields for each sub-item */}
+        </div>
+      ))}
+
+      <Button onClick={handleSubmit} variant="contained">
+        Submit
+      </Button>
+    </Container>
   );
 };
 

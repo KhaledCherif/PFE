@@ -1,6 +1,6 @@
 import { useMediaQuery, Box, Drawer } from "@mui/material";
 import SidebarItems from "./SidebarItems";
-import { Sidebar, Logo } from "react-mui-sidebar";
+import { Sidebar } from "react-mui-sidebar";
 
 interface ItemType {
   isMobileSidebarOpen: boolean;
@@ -60,7 +60,14 @@ const MSidebar = ({
               themeSecondaryColor="#49beff"
               showProfile={false}
             >
-              <Logo img="" />
+              <Box
+                component="img"
+                src="https://raw.githubusercontent.com/KhaledCherif/PFE/refs/heads/front-vanilla/vanilla/assets/Logo-IIT-blanc-e1683896820653.webp?token=GHSAT0AAAAAACMNTXNDULCWBAGGZHNXCMYYZY5ESBQ"
+                sx={{
+                  width: "100%",
+                  height: "auto",
+                }}
+              />
               <Box>
                 <SidebarItems />
               </Box>
@@ -95,7 +102,14 @@ const MSidebar = ({
           themeSecondaryColor="#49beff"
           showProfile={false}
         >
-          <Logo img="" />
+          <Box
+            component="img"
+            src="https://raw.githubusercontent.com/KhaledCherif/PFE/refs/heads/front-vanilla/vanilla/assets/Logo-IIT-blanc-e1683896820653.webp?token=GHSAT0AAAAAACMNTXNDULCWBAGGZHNXCMYYZY5ESBQ"
+            sx={{
+              width: "100%",
+              height: "auto",
+            }}
+          />
           <SidebarItems />
         </Sidebar>
       </Box>

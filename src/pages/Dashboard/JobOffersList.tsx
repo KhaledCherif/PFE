@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { baseUrl } from "../../../constant";
 import {
   Table,
   TableBody,
@@ -9,19 +8,40 @@ import {
   TableHead,
   TableRow,
   Button,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
   CircularProgress,
+  Box,
+  Typography,
+  Stack,
+  Breadcrumbs,
+  Link,
 } from "@mui/material";
+import { IconEye, IconPencil } from "@tabler/icons-react";
+import { baseUrl } from "../../../constant";
+import { Link as RouterLink } from "react-router-dom";
+import EditJobOfferDialog from "../../components/dashboard/job-offers/Edit";
+import CreateJobOfferDialog from "../../components/dashboard/job-offers/Create";
+
+interface JobOffer {
+  _id: string;
+  title: string;
+  description: string;
+  numberOfPeopleWanted: number;
+  tags: string;
+}
 
 const JobOffersList = () => {
   const [jobOffers, setJobOffers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const [currentOffer, setCurrentOffer] = useState({});
+  const [loading, setLoading] = useState<boolean>(true);
+  const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
+  const [createDialogOpen, setCreateDialogOpen] = useState<boolean>(false);
+
+  const [currentOffer, setCurrentOffer] = useState<JobOffer>({
+    _id: "",
+    title: "",
+    description: "",
+    numberOfPeopleWanted: 0,
+    tags: "",
+  });
 
   const fetchJobOffers = async () => {
     setLoading(true);
@@ -44,63 +64,111 @@ const JobOffersList = () => {
     setEditDialogOpen(true);
   };
 
-  const handleSave = async () => {
-    try {
-      await axios.put(`${baseUrl}/jobOffer/${currentOffer._id}`, currentOffer);
-      setEditDialogOpen(false);
-      fetchJobOffers();
-    } catch (error) {
-      console.error("Error updating job offer:", error);
-    }
-  };
-
   return (
-    <div>
-      <h1>Job Offers</h1>
-      <Button
-        variant="contained"
-        color="secondary"
-        onClick={() => setEditDialogOpen(true)}
-      >
-        Create
-      </Button>
+    <Box>
+      <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 2 }}>
+        <Link color="inherit" component={RouterLink} to="/dashboard">
+          Dashboard
+        </Link>
+        <Typography color="text.primary">Job Offers Lists</Typography>
+      </Breadcrumbs>
+      <Box sx={{ display: "flex", justifyContent: "flex-end", my: 2 }}>
+        <Button
+          variant="contained"
+          color="secondary"
+          sx={{ borderRadius: "10px", color: "white" }}
+          onClick={() => setCreateDialogOpen(true)}
+        >
+          Create
+        </Button>
+      </Box>
       {loading ? (
-        <div
-          style={{
+        <Box
+          sx={{
             display: "flex",
             justifyContent: "center",
             marginTop: "20px",
           }}
         >
           <CircularProgress />
-        </div>
+        </Box>
       ) : (
-        <TableContainer>
-          <Table>
+        <TableContainer
+          sx={{
+            border: "1px solid #ddd",
+            borderBottom: "none",
+            borderRadius: "10px",
+          }}
+        >
+          <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
-                <TableCell>Title</TableCell>
-                <TableCell>Description</TableCell>
-                <TableCell>People Wanted</TableCell>
-                <TableCell>Tags</TableCell>
-                <TableCell>Actions</TableCell>
+                <TableCell
+                  sx={{ fontWeight: "Bold", borderBottom: "1px solid #ddd" }}
+                >
+                  Title
+                </TableCell>
+                <TableCell
+                  sx={{ fontWeight: "Bold", borderBottom: "1px solid #ddd" }}
+                >
+                  Description
+                </TableCell>
+                <TableCell
+                  sx={{ fontWeight: "Bold", borderBottom: "1px solid #ddd" }}
+                >
+                  People Wanted
+                </TableCell>
+                <TableCell
+                  sx={{ fontWeight: "Bold", borderBottom: "1px solid #ddd" }}
+                >
+                  Tags
+                </TableCell>
+                <TableCell
+                  sx={{ fontWeight: "Bold", borderBottom: "1px solid #ddd" }}
+                >
+                  Actions
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {jobOffers.map((offer: any) => (
                 <TableRow key={offer._id}>
-                  <TableCell>{offer.title}</TableCell>
-                  <TableCell>{offer.description}</TableCell>
-                  <TableCell>{offer.numberOfPeopleWanted}</TableCell>
-                  <TableCell>{offer.tags.join(", ")}</TableCell>
-                  <TableCell>
-                    <Button
-                      variant="contained"
-                      color="primary"
-                      onClick={() => handleEdit(offer)}
-                    >
-                      Edit
-                    </Button>
+                  <TableCell sx={{ borderBottom: "1px solid #ddd" }}>
+                    {offer.title}
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: "1px solid #ddd" }}>
+                    {offer.description}
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: "1px solid #ddd" }}>
+                    {offer.numberOfPeopleWanted}
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: "1px solid #ddd" }}>
+                    {offer.tags.join(", ")}
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: "1px solid #ddd" }}>
+                    <Stack direction="row" spacing={1}>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="primary"
+                        sx={{ borderRadius: "10px" }}
+                        onClick={() => handleEdit(offer)}
+                      >
+                        <IconPencil />
+                        Edit
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="info"
+                        sx={{ borderRadius: "10px" }}
+                        component={RouterLink}
+                        to={`/dashboard/job-offer/${offer._id}`}
+                      >
+                        <IconEye />
+                        View
+                      </Button>
+                    </Stack>
                   </TableCell>
                 </TableRow>
               ))}
@@ -108,50 +176,18 @@ const JobOffersList = () => {
           </Table>
         </TableContainer>
       )}
-      <Dialog open={editDialogOpen} onClose={() => setEditDialogOpen(false)}>
-        <DialogTitle>Edit Job Offer</DialogTitle>
-        <DialogContent>
-          <TextField
-            label="Title"
-            value={currentOffer.title || ""}
-            onChange={(e) =>
-              setCurrentOffer({ ...currentOffer, title: e.target.value })
-            }
-          />
-          <TextField
-            label="Description"
-            value={currentOffer.description || ""}
-            onChange={(e) =>
-              setCurrentOffer({ ...currentOffer, description: e.target.value })
-            }
-          />
-          <TextField
-            label="People Wanted"
-            value={currentOffer.numberOfPeopleWanted || ""}
-            onChange={(e) =>
-              setCurrentOffer({
-                ...currentOffer,
-                numberOfPeopleWanted: e.target.value,
-              })
-            }
-          />
-          <TextField
-            label="Tags"
-            value={currentOffer.tags ? currentOffer.tags.join(", ") : ""}
-            onChange={(e) =>
-              setCurrentOffer({
-                ...currentOffer,
-                tags: e.target.value.split(", "),
-              })
-            }
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setEditDialogOpen(false)}>Cancel</Button>
-          <Button onClick={handleSave}>Save</Button>
-        </DialogActions>
-      </Dialog>
-    </div>
+      <EditJobOfferDialog
+        currentOffer={currentOffer}
+        open={editDialogOpen}
+        setOpen={setEditDialogOpen}
+        fetchJobOffers={fetchJobOffers}
+      />
+      <CreateJobOfferDialog
+        open={createDialogOpen}
+        setOpen={setCreateDialogOpen}
+        fetchJobOffers={fetchJobOffers}
+      />
+    </Box>
   );
 };
 
