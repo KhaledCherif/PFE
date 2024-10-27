@@ -2,11 +2,14 @@ import PageContainer from "../../components/layout/Container";
 import { Grid2, Box, Card, Typography } from "@mui/material";
 import AuthLogin from "../../components/forms/AuthLogin";
 import { useAuth } from "../../context/AuthContext";
+import Navbar from "../../components/layout/Navbar";
+import Footer from "../../components/layout/Footer";
 
 const Login = () => {
   const { login } = useAuth();
   return (
     <PageContainer title="Login">
+      <Navbar />
       <Box
         sx={{
           position: "relative",
@@ -30,10 +33,7 @@ const Login = () => {
         >
           <Grid2
             item
-            xs={12}
-            sm={12}
-            lg={4}
-            xl={3}
+            size={{ xs: 12, sm: 12, lg: 4, xl: 3 }}
             display="flex"
             justifyContent="center"
             alignItems="center"
@@ -62,6 +62,7 @@ const Login = () => {
           </Grid2>
         </Grid2>
       </Box>
+      <Footer />
     </PageContainer>
   );
 };
