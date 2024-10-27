@@ -5,46 +5,51 @@ import axios from "axios";
 import { useAuth } from "../../../context/AuthContext";
 
 interface EditJobOfferDialogProps {
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  fetchJobOffers: () => void;
+    open: boolean;
+    setOpen: (open: boolean) => void;
+    fetchJobOffers: () => void;
 }
 
 const CreateJobOfferDialog: React.FC<EditJobOfferDialogProps> = ({
-  open,
-  setOpen,
-  fetchJobOffers,
+    open,
+    setOpen,
+    fetchJobOffers,
 }) => {
-  const { auth } = useAuth();
-  const onSubmit = async (values: any) => {
-    await axios.post(
-      `${baseUrl}/jobOffer/`,
-      {
-        user: auth.user?._id,
-        values,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      }
+    const { auth } = useAuth();
+    const onSubmit = async (values: any) => {
+        const { title, numberOfPeopleWanted, description, tags } = values;
+        await axios.post(
+            `${baseUrl}/jobOffer/`,
+            {
+                user: auth.user?._id,
+                title,
+                description,
+                numberOfPeopleWanted,
+                tags,
+                endDate: "2023-12-31",
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${auth.token}`,
+                },
+            }
+        );
+        fetchJobOffers();
+        setOpen(false);
+    };
+    return (
+        <Dialog
+            open={open}
+            onClose={() => setOpen(false)}
+            fullWidth={true}
+            sx={{ ".MuiPaper-root": { borderRadius: "10px" } }}
+        >
+            <DialogTitle>Create Job Offer</DialogTitle>
+            <DialogContent>
+                <JobOfferForm mode="create" onSubmit={onSubmit} />
+            </DialogContent>
+        </Dialog>
     );
-    fetchJobOffers();
-    setOpen(false);
-  };
-  return (
-    <Dialog
-      open={open}
-      onClose={() => setOpen(false)}
-      fullWidth={true}
-      sx={{ ".MuiPaper-root": { borderRadius: "10px" } }}
-    >
-      <DialogTitle>Create Job Offer</DialogTitle>
-      <DialogContent>
-        <JobOfferForm mode="create" onSubmit={onSubmit} />
-      </DialogContent>
-    </Dialog>
-  );
 };
 
 export default CreateJobOfferDialog;
