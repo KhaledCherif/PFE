@@ -14,6 +14,18 @@ const Menuitems = [
         icon: IconBriefcase,
         href: "/dashboard/job-offers",
     },
+    {
+        id: uniqueId(),
+        title: "Reserved Job Offer List",
+        icon: IconBriefcase,
+        href: "/dashboard/reserved-job-offers",
+    },
+    {
+        id: uniqueId(),
+        title: "Accepted Job Offer List",
+        icon: IconBriefcase,
+        href: "/dashboard/accepted-job-offers",
+    },
 ];
 
 export default Menuitems;

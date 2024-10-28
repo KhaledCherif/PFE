@@ -14,6 +14,8 @@ import JobOfferDetails from "./pages/dashboard/JobOfferDetails";
 import Application from "./pages/dashboard/Application";
 import JobOfferList from "./pages/public/JobOfferList";
 import CompleteApplication from "./pages/public/Application";
+import ReservedJobOffers from "./pages/ReservedJobOffers";
+import AcceptedJobOffers from "./pages/AcceptedJobOffers";
 
 const App = () => {
     return (
@@ -26,6 +28,7 @@ const App = () => {
                         <Route path="/login" element={<Login />} />
                         <Route path="/forget" element={<Forget />} />
                         <Route path="/job-offers" element={<JobOfferList />} />
+
                         <Route
                             path="application/:id"
                             element={<CompleteApplication />}
@@ -45,6 +48,14 @@ const App = () => {
                             <Route
                                 path="job-offer/:id"
                                 element={<JobOfferDetails />}
+                            />
+                            <Route
+                                path="reserved-job-offers"
+                                element={<ReservedJobOffers />}
+                            />
+                            <Route
+                                path="accepted-job-offers"
+                                element={<AcceptedJobOffers />}
                             />
                             <Route
                                 path="application/:id"
