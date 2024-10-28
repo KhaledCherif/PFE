@@ -118,7 +118,7 @@ const ReservedJobOffers = () => {
                     color="info"
                     sx={{ borderRadius: "10px" }}
                     component={RouterLink}
-                    to={`/application/${offer._id}`}
+                    to={`/application/${offer._id}`} // or `/dashboard/application/${offer._id}`
                   >
                     <IconEye />
                     View
