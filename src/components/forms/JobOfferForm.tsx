@@ -17,7 +17,7 @@ interface JobOffer {
     title: string;
     description: string;
     numberOfPeopleWanted: number;
-    tags: string;
+    tag: string;
 }
 
 interface JobOfferFormProps {
@@ -33,7 +33,7 @@ const validationSchema = Yup.object({
         .required("Number of people wanted is required.")
         .positive("Must be a positive number.")
         .integer("Must be an integer."),
-    tags: Yup.string().required("Tag is required."),
+    tag: Yup.string().required("Tag is required."),
 });
 
 const JobOfferForm: React.FC<JobOfferFormProps> = ({
@@ -52,7 +52,7 @@ const JobOfferForm: React.FC<JobOfferFormProps> = ({
             title: currentOffer?.title || "",
             description: currentOffer?.description || "",
             numberOfPeopleWanted: currentOffer?.numberOfPeopleWanted || 0,
-            tags: currentOffer?.tags || "",
+            tag: currentOffer?.tag || "",
         },
         validationSchema,
         onSubmit: (values) => {
@@ -172,15 +172,15 @@ const JobOfferForm: React.FC<JobOfferFormProps> = ({
                         variant="subtitle1"
                         fontWeight={600}
                         component="label"
-                        htmlFor="tags"
+                        htmlFor="tag"
                         mb="5px"
                     >
-                        Tags
+                        tag
                     </Typography>
                     <RadioGroup
-                        value={formik.values.tags}
+                        value={formik.values.tag}
                         onChange={formik.handleChange}
-                        name="tags"
+                        name="tag"
                     >
                         {["IIT", "ISB", "ISA", "NAU"].map((tag) => (
                             <FormControlLabel

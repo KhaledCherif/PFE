@@ -36,64 +36,170 @@ import {
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 
+const applicationData = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    nationality: "",
+    status: "",
+    birthDate: "",
+    birthPlace: "",
+    CIN: "",
+    CINplace: "",
+    CINdate: "",
+    address: "",
+    zipcode: "",
+    phoneNumber1: "",
+    phoneNumber2: "",
+    militaryStatus: false,
+    militaryDate: "",
+    drivingLicenseType: "",
+    situationFamiliale: "",
+    fatherName: "",
+    fatherJob: "",
+    motherName: "",
+    motherJob: "",
+    partnersJob: "",
+    partnersEmployee: "",
+    urgencyFullName: "",
+    urgencyStatus: "",
+    urgencyPhoneNumber: "",
+    enseignement: false,
+    enseignementLequel: "",
+    Q1: "",
+    Q2: "",
+    Q3: "",
+    Q4: "",
+    Q5: "",
+    Q6: "",
+    Q7: "",
+    Q8: "",
+    smoking: "",
+    word: "",
+    excel: "",
+    powerPoint: "",
+    arabe: "",
+    francais: "",
+    anglais: "",
+    stages: [
+        {
+            _id: "",
+            etablissemnt: "",
+            poste: "",
+            periode: "",
+        },
+    ],
+    formations: [
+        {
+            _id: "",
+            etablissement: "",
+            diploma: "",
+            graduationYear: 0,
+        },
+    ],
+    children: [
+        {
+            _id: "",
+            date: "",
+            place: "",
+            school: "",
+        },
+    ],
+    experiences: [
+        {
+            _id: "",
+            societe: "",
+            poste: "",
+            missions: "",
+            duree: "",
+            contractType: "",
+            salary: 0,
+            departure: "",
+        },
+    ],
+};
+const FormData = {
+    nationality: "",
+    status: "",
+    birthDate: "",
+    birthPlace: "",
+    CIN: "",
+    CINplace: "",
+    CINdate: "",
+    address: "",
+    zipcode: "",
+    phoneNumber1: "",
+    phoneNumber2: "",
+    militaryStatus: false,
+    militaryDate: "",
+    drivingLicenseType: "",
+    situationFamiliale: "",
+    fatherName: "",
+    fatherJob: "",
+    motherName: "",
+    motherJob: "",
+    partnersJob: "",
+    partnersEmployee: "",
+    urgencyFullName: "",
+    urgencyStatus: "",
+    urgencyPhoneNumber: "",
+    enseignement: false,
+    enseignementLequel: "",
+    Q1: "",
+    Q2: "",
+    Q3: "",
+    Q4: "",
+    Q5: "",
+    Q6: "",
+    Q7: "",
+    Q8: "",
+    smoking: "",
+    word: "",
+    excel: "",
+    powerPoint: "",
+    arabe: "",
+    francais: "",
+    anglais: "",
+    stages: [
+        {
+            etablissemnt: "",
+            poste: "",
+            periode: "",
+        },
+    ],
+    formations: [
+        {
+            etablissement: "",
+            diploma: "",
+            graduationYear: 0,
+        },
+    ],
+    children: [
+        {
+            date: "",
+            place: "",
+            school: "",
+        },
+    ],
+    experiences: [
+        {
+            societe: "",
+            poste: "",
+            missions: "",
+            duree: "",
+            contractType: "",
+            salary: 0,
+            departure: "",
+        },
+    ],
+};
+
 const CompleteApplication = () => {
     const { id } = useParams();
-    const [application, setApplication] = useState({
-        nationality: "",
-        birthDate: "",
-        birthPlace: "",
-        stages: [],
-        formations: [],
-        children: [],
-        experiences: [],
-    });
+    const [application, setApplication] = useState(applicationData);
     const [open, setOpen] = useState(false);
 
-    const [formData, setFormData] = useState({
-        nationality: "",
-        birthDate: "",
-        birthPlace: "",
-        CIN: "",
-        CINplace: "",
-        CINdate: "",
-        address: "",
-        zipcode: "",
-        phoneNumber2: "",
-        militaryStatus: false,
-        militaryDate: "",
-        drivingLicenseType: "",
-        situationFamiliale: "",
-        fatherName: "",
-        fatherJob: "",
-        motherName: "",
-        motherJob: "",
-        partnersJob: "",
-        partnersEmployee: "",
-        urgencyFullName: "",
-        urgencyStatus: "",
-        urgencyPhoneNumber: "",
-        enseignement: false,
-        enseignementLequel: "",
-        Q1: "",
-        Q2: "",
-        Q3: "",
-        Q4: "",
-        Q5: "",
-        Q6: "",
-        Q7: "",
-        Q8: "",
-        smoking: "",
-        word: "",
-        excel: "",
-        powerPoint: "",
-        arabe: "",
-        francais: "",
-        anglais: "",
-        stages: [],
-        formations: [],
-        children: [],
-        experiences: [],
-    });
+    const [formData, setFormData] = useState(FormData);
 
     useEffect(() => {
         fetchApplication();
@@ -140,6 +246,16 @@ const CompleteApplication = () => {
             return { ...prev, [field]: updatedField };
         });
     };
+    const handleItemChange = (arrayField, index, subField, value) => {
+        setFormData((prev) => {
+            const updatedArray = [...prev[arrayField]];
+            updatedArray[index] = {
+                ...updatedArray[index],
+                [subField]: value,
+            };
+            return { ...prev, [arrayField]: updatedArray };
+        });
+    };
 
     const handleAddItem = (field) => {
         setFormData((prev) => ({
@@ -147,6 +263,17 @@ const CompleteApplication = () => {
             [field]: [...prev[field], {}],
         }));
     };
+
+    const handleFieldChange = (field, value) => {
+        setFormData((prev) => ({ ...prev, [field]: value }));
+    };
+
+    // const handleItemChange = (field, value) => {
+    //     setFormData((prev) => ({
+    //         ...prev,
+    //         [field]: value,
+    //     }));
+    // };
 
     return (
         <PageContainer title="Finish Your Application">
@@ -399,16 +526,14 @@ const CompleteApplication = () => {
                         variant="subtitle1"
                         fontWeight={600}
                         component="label"
-                        htmlFor="Nationality"
                         mb="5px"
                     >
                         Nationality
                     </Typography>
-                    <CustomTextField
-                        id="Nationality"
+                    <TextField
                         fullWidth
                         value={formData.nationality}
-                        onChange={(e: any) =>
+                        onChange={(e) =>
                             handleFieldChange("nationality", e.target.value)
                         }
                     />
@@ -426,13 +551,53 @@ const CompleteApplication = () => {
                 />
                 <TextField
                     fullWidth
-                    label="Birth Place"
-                    value={formData.birthPlace}
+                    label="CIN"
+                    value={formData.CIN}
+                    onChange={(e) => handleFieldChange("CIN", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="CIN Place"
+                    value={formData.CINplace}
                     onChange={(e) =>
-                        handleFieldChange("birthPlace", e.target.value)
+                        handleFieldChange("CINplace", e.target.value)
                     }
                 />
-                {/* Add more fields similarly */}
+                <TextField
+                    fullWidth
+                    label="CIN Date"
+                    type="date"
+                    value={formData.CINdate}
+                    onChange={(e) =>
+                        handleFieldChange("CINdate", e.target.value)
+                    }
+                    InputLabelProps={{ shrink: true }}
+                />
+                <TextField
+                    fullWidth
+                    label="Address"
+                    value={formData.address}
+                    onChange={(e) =>
+                        handleFieldChange("address", e.target.value)
+                    }
+                />
+                <TextField
+                    fullWidth
+                    label="Zipcode"
+                    value={formData.zipcode}
+                    onChange={(e) =>
+                        handleFieldChange("zipcode", e.target.value)
+                    }
+                />
+                <TextField
+                    fullWidth
+                    label="Phone Number 2"
+                    value={formData.phoneNumber2}
+                    onChange={(e) =>
+                        handleFieldChange("phoneNumber2", e.target.value)
+                    }
+                />
+
                 <FormControlLabel
                     control={
                         <Checkbox
@@ -449,15 +614,27 @@ const CompleteApplication = () => {
                 />
                 <TextField
                     fullWidth
-                    label="Military Date"
-                    type="date"
-                    value={formData.militaryDate}
+                    label="Driving License Type"
+                    value={formData.drivingLicenseType}
                     onChange={(e) =>
-                        handleFieldChange("militaryDate", e.target.value)
+                        handleFieldChange("drivingLicenseType", e.target.value)
                     }
-                    InputLabelProps={{ shrink: true }}
                 />
-                {/* Family and urgency details */}
+                <Select
+                    fullWidth
+                    label="Situation Familiale"
+                    value={formData.situationFamiliale}
+                    onChange={(e) =>
+                        handleFieldChange("situationFamiliale", e.target.value)
+                    }
+                >
+                    <MenuItem value="Celibataire">Celibataire</MenuItem>
+                    <MenuItem value="Fiancé">Fiancé</MenuItem>
+                    <MenuItem value="Marié">Marié</MenuItem>
+                    <MenuItem value="Divorcé">Divorcé</MenuItem>
+                    <MenuItem value="Veuf">Veuf</MenuItem>
+                </Select>
+
                 <TextField
                     fullWidth
                     label="Father's Name"
@@ -474,10 +651,41 @@ const CompleteApplication = () => {
                         handleFieldChange("motherName", e.target.value)
                     }
                 />
-                {/* Add fields for skills */}
+
+                {/* Skills dropdowns */}
                 <Select
                     fullWidth
-                    label="Excel Skill Level"
+                    label="Word Skill Level"
+                    value={formData.word}
+                    onChange={(e) => handleFieldChange("word", e.target.value)}
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* Emergency contact */}
+                <TextField
+                    fullWidth
+                    label="Urgency Contact Full Name"
+                    value={formData.urgencyFullName}
+                    onChange={(e) =>
+                        handleFieldChange("urgencyFullName", e.target.value)
+                    }
+                />
+                <TextField
+                    fullWidth
+                    label="Urgency Contact Status"
+                    value={formData.urgencyStatus}
+                    onChange={(e) =>
+                        handleFieldChange("urgencyStatus", e.target.value)
+                    }
+                />
+
+                {/* Excel */}
+                <Select
+                    fullWidth
+                    label="Excel"
                     value={formData.excel}
                     onChange={(e) => handleFieldChange("excel", e.target.value)}
                 >
@@ -485,11 +693,79 @@ const CompleteApplication = () => {
                     <MenuItem value="Bonne">Bonne</MenuItem>
                     <MenuItem value="Excellente">Excellente</MenuItem>
                 </Select>
+
+                {/* word */}
+                <Select
+                    fullWidth
+                    label="Word"
+                    value={formData.word}
+                    onChange={(e) => handleFieldChange("word", e.target.value)}
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* powerPoint */}
+                <Select
+                    fullWidth
+                    label="Power Point"
+                    value={formData.powerPoint}
+                    onChange={(e) =>
+                        handleFieldChange("powerPoint", e.target.value)
+                    }
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* arabe */}
+                <Select
+                    fullWidth
+                    label="Power Point"
+                    value={formData.arabe}
+                    onChange={(e) => handleFieldChange("arabe", e.target.value)}
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* francais */}
+                <Select
+                    fullWidth
+                    label="Power Point"
+                    value={formData.francais}
+                    onChange={(e) =>
+                        handleFieldChange("francais", e.target.value)
+                    }
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* anglais */}
+                <Select
+                    fullWidth
+                    label="Power Point"
+                    value={formData.anglais}
+                    onChange={(e) =>
+                        handleFieldChange("anglais", e.target.value)
+                    }
+                >
+                    <MenuItem value="Basique">Basique</MenuItem>
+                    <MenuItem value="Bonne">Bonne</MenuItem>
+                    <MenuItem value="Excellente">Excellente</MenuItem>
+                </Select>
+
+                {/* Stages (Nested Array) */}
                 <Button onClick={() => handleAddItem("stages")}>
                     Add Stage
                 </Button>
                 {formData.stages.map((stage, index) => (
-                    <div key={index}>
+                    <Box key={index}>
                         <TextField
                             fullWidth
                             label="Stage Establishment"
@@ -516,9 +792,295 @@ const CompleteApplication = () => {
                                 )
                             }
                         />
-                        {/* Similarly add more fields for each sub-item */}
-                    </div>
+                        <TextField
+                            fullWidth
+                            label="Periode"
+                            value={stage.periode || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "stages",
+                                    index,
+                                    "periode",
+                                    e.target.value
+                                )
+                            }
+                        />
+                    </Box>
                 ))}
+                {/* Children (Nested Array) */}
+                <Button onClick={() => handleAddItem("stages")}>
+                    Add Child
+                </Button>
+                {formData.children.map((child, index) => (
+                    <Box key={index}>
+                        <TextField
+                            fullWidth
+                            label="Birthday"
+                            value={child.date}
+                            type="date"
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "children",
+                                    index,
+                                    "date",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Place"
+                            value={child.place || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "children",
+                                    index,
+                                    "place",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="School"
+                            value={child.school || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "children",
+                                    index,
+                                    "school",
+                                    e.target.value
+                                )
+                            }
+                        />
+                    </Box>
+                ))}
+
+                {/* formations (Nested Array) */}
+                <Button onClick={() => handleAddItem("stages")}>
+                    Add Formation
+                </Button>
+                {formData.formations.map((formation, index) => (
+                    <Box key={index}>
+                        <TextField
+                            fullWidth
+                            label="Etablissement"
+                            value={formation.etablissement || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "formations",
+                                    index,
+                                    "etablissement",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Diploma"
+                            value={formation.diploma || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "formations",
+                                    index,
+                                    "diploma",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Graduation Year"
+                            value={formation.graduationYear}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "formations",
+                                    index,
+                                    "graduationYear",
+                                    e.target.value
+                                )
+                            }
+                        />
+                    </Box>
+                ))}
+
+                {/* experiences (Nested Array) */}
+                <Button onClick={() => handleAddItem("stages")}>
+                    Add Experience
+                </Button>
+                {formData.experiences.map((exp, index) => (
+                    <Box key={index}>
+                        <TextField
+                            fullWidth
+                            label="Societe"
+                            value={exp.societe || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "societe",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Poste"
+                            value={exp.poste || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "poste",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Missions"
+                            value={exp.missions || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "missions",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Duree"
+                            value={exp.duree || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "duree",
+                                    e.target.value
+                                )
+                            }
+                        />
+                        <Select
+                            fullWidth
+                            label="Contract Type"
+                            value={exp.contractType || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "contractType",
+                                    e.target.value
+                                )
+                            }
+                        >
+                            <MenuItem value="CDI">CDI</MenuItem>
+                            <MenuItem value="CDD">CDD</MenuItem>
+                            <MenuItem value="Freelance">Freelance</MenuItem>
+                            <MenuItem value="Stage">Stage</MenuItem>
+                        </Select>
+
+                        <TextField
+                            fullWidth
+                            label="Salary"
+                            value={exp.salary}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "salary",
+                                    e.target.value
+                                )
+                            }
+                        />
+
+                        <TextField
+                            fullWidth
+                            label="Departure"
+                            value={exp.departure || ""}
+                            onChange={(e) =>
+                                handleItemChange(
+                                    "experiences",
+                                    index,
+                                    "departure",
+                                    e.target.value
+                                )
+                            }
+                        />
+                    </Box>
+                ))}
+                <TextField
+                    fullWidth
+                    label="Quelle est l'experience qui vous a le plus marqué ? Expliquer pourqoui"
+                    value={formData.Q1}
+                    onChange={(e) => handleFieldChange("Q1", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Acceptez-vous des déplacements (durée et fréquence) ?"
+                    value={formData.Q2}
+                    onChange={(e) => handleFieldChange("Q2", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Rémunération mensuelle nette souhaitée"
+                    value={formData.Q3}
+                    onChange={(e) => handleFieldChange("Q3", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Avez-vous des parents ou relations dans la société ?"
+                    value={formData.Q4}
+                    onChange={(e) => handleFieldChange("Q4", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Quels sont vos occupations en dehors de la vie  professionnelle (Loisirs) ?"
+                    value={formData.Q5}
+                    onChange={(e) => handleFieldChange("Q5", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Problème de santé ?"
+                    value={formData.Q6}
+                    onChange={(e) => handleFieldChange("Q6", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Maladie chronique ?"
+                    value={formData.Q7}
+                    onChange={(e) => handleFieldChange("Q7", e.target.value)}
+                />
+                <TextField
+                    fullWidth
+                    label="Quel est le medicament que vou prenez ?"
+                    value={formData.Q8}
+                    onChange={(e) => handleFieldChange("Q8", e.target.value)}
+                />
+
+                {/* Smoking habit dropdown */}
+                <Select
+                    fullWidth
+                    label="Smoking"
+                    value={formData.smoking}
+                    onChange={(e) =>
+                        handleFieldChange("smoking", e.target.value)
+                    }
+                >
+                    <MenuItem value="Beaucoup">Beaucoup</MenuItem>
+                    <MenuItem value="Occasionnellement">
+                        Occasionnellement
+                    </MenuItem>
+                    <MenuItem value="Pas du tout">Pas du tout</MenuItem>
+                </Select>
 
                 <Button onClick={handleSubmit} variant="contained">
                     Submit

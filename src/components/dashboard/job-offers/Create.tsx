@@ -17,7 +17,8 @@ const CreateJobOfferDialog: React.FC<EditJobOfferDialogProps> = ({
 }) => {
     const { auth } = useAuth();
     const onSubmit = async (values: any) => {
-        const { title, numberOfPeopleWanted, description, tags } = values;
+        const { title, numberOfPeopleWanted, description, tag } = values;
+        console.log(auth);
         await axios.post(
             `${baseUrl}/jobOffer/`,
             {
@@ -25,7 +26,7 @@ const CreateJobOfferDialog: React.FC<EditJobOfferDialogProps> = ({
                 title,
                 description,
                 numberOfPeopleWanted,
-                tags,
+                tag,
                 endDate: "2023-12-31",
             },
             {

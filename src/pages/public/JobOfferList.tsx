@@ -35,7 +35,7 @@ const JobOfferList = () => {
             <Navbar />
             <Container style={{ display: "flex", flexDirection: "column" }}>
                 <h2>Job Offers</h2>
-                {jobOffers.map((offer: any) => (
+                {jobOffers?.map((offer: any) => (
                     <Card
                         variant="outlined"
                         sx={{
@@ -85,23 +85,14 @@ const JobOfferList = () => {
                                     marginTop: "10px",
                                 }}
                             >
-                                {offer.tags && offer.tags.length > 0 ? (
-                                    offer.tags.map(
-                                        (tag: any, index: number) => (
-                                            <Chip
-                                                key={index}
-                                                icon={<IconTag size={16} />}
-                                                label={tag}
-                                                style={{ margin: "2px" }}
-                                            />
-                                        )
-                                    )
+                                {offer.tag ? (
+                                    offer.tag
                                 ) : (
                                     <Typography
                                         variant="caption"
                                         color="textSecondary"
                                     >
-                                        No tags available
+                                        No tag available
                                     </Typography>
                                 )}
                             </div>
