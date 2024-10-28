@@ -5,6 +5,8 @@ const Child = require("../models/Child");
 const Experience = require("../models/Experience");
 const Score = require("../models/Score");
 const ReserveApplication = require("../models/ReserveApplication");
+const AcceptedApplication = require("../models/AcceptedApplication");
+const JobOffer = require("../models/JobOffer");
 
 const nodemailer = require("nodemailer");
 const sendEmail = require("../utils/sendEmail");
@@ -249,37 +251,40 @@ const acceptApplication = async (req, res) => {
         }
 
         // Update the application status to 'Accepted'
-        application.status = "Accepted";
+        application.status = "Hired";
         await application.save();
 
-        // Find other applications for the same job offer
-        const otherApplications = await Application.find({
-            jobOffer: application.jobOffer._id,
-            moyenne: { $gt: 49 },
-            status: { $ne: "Accepted" },
+        const jobOffer = await JobOffer.findById(application.jobOffer);
+
+        let acceptedApplication = await AcceptedApplication.findOne({
+            title: jobOffer.title,
+            tag: jobOffer.tag,
         });
 
-        if (otherApplications.length > 0) {
-            let reserveApplication = await ReserveApplication.findOne({
-                title: application.jobOffer.title,
-            });
-
-            if (!reserveApplication) {
-                reserveApplication = new ReserveApplication({
-                    title: application.jobOffer.title,
-                    applications: otherApplications.map((app) => app._id),
-                });
-            } else {
-                reserveApplication.applications.push(
-                    ...otherApplications.map((app) => app._id)
-                );
+        if (!acceptedApplication) {
+            // Create new AcceptedApplication if none exists
+            const AcceptedApplicationCreated = await AcceptedApplication.create(
+                {
+                    title: jobOffer.title,
+                    applications: [id],
+                    tag: jobOffer.tag,
+                }
+            );
+            return res
+                .status(201)
+                .json({ AcceptedApplication: AcceptedApplicationCreated });
+        } else {
+            // Add applications if the AcceptedApplication already exists
+            if (!acceptedApplication.applications.includes(id)) {
+                acceptedApplication.applications.push(application);
             }
 
-            await reserveApplication.save();
+            await acceptedApplication.save();
+            res.status(200).json({ acceptedApplication });
         }
 
         res.status(200).json({
-            message: "Application accepted and reserved applications processed",
+            message: "Application accepted",
         });
     } catch (error) {
         res.status(500).json({ message: error.message });

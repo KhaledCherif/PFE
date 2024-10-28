@@ -4,10 +4,10 @@ const sendEmail = async (email, subject, message) => {
     const transporter = nodemailer.createTransport({
         host: "smtp.office365.com",
         port: 587,
-        secure: false, // Use STARTTLS for security (recommended)
+        secure: false,
         auth: {
-            user: process.env.EMAIL, // Use your Outlook email address
-            pass: process.env.PASSWORD, // Use your Outlook password
+            user: process.env.EMAIL,
+            pass: process.env.PASSWORD,
         },
     });
 
