@@ -14,62 +14,50 @@ import JobOfferDetails from "./pages/dashboard/JobOfferDetails";
 import Application from "./pages/dashboard/Application";
 import JobOfferList from "./pages/public/JobOfferList";
 import CompleteApplication from "./pages/public/Application";
-import ReservedJobOffers from "./pages/ReservedJobOffers";
-import AcceptedJobOffers from "./pages/AcceptedJobOffers";
+import ReservedJobOffers from "./pages/dashboard/ReservedJobOffers";
+import AcceptedJobOffers from "./pages/dashboard/AcceptedJobOffers";
 
 const App = () => {
-    return (
-        <AuthProvider>
-            <ThemeProvider theme={baselightTheme}>
-                <CssBaseline />
-                <Router>
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/login" element={<Login />} />
-                        <Route path="/forget" element={<Forget />} />
-                        <Route path="/job-offers" element={<JobOfferList />} />
+  return (
+    <AuthProvider>
+      <ThemeProvider theme={baselightTheme}>
+        <CssBaseline />
+        <Router>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/forget" element={<Forget />} />
+            <Route path="/job-offers" element={<JobOfferList />} />
 
-                        <Route
-                            path="application/:id"
-                            element={<CompleteApplication />}
-                        />
-                        <Route
-                            path="/dashboard"
-                            element={
-                                <ProtectedRoute>
-                                    <Dashboard />
-                                </ProtectedRoute>
-                            }
-                        >
-                            <Route
-                                path="job-offers"
-                                element={<JobOffersList />}
-                            />
-                            <Route
-                                path="job-offer/:id"
-                                element={<JobOfferDetails />}
-                            />
-                            <Route
-                                path="reserved-job-offers"
-                                element={<ReservedJobOffers />}
-                            />
-                            <Route
-                                path="accepted-job-offers"
-                                element={<AcceptedJobOffers />}
-                            />
-                            <Route
-                                path="application/:id"
-                                element={<Application />}
-                            />
-                            <Route path="settings" element={<Settings />} />
-                            <Route path="*" element={<NotFound />} />
-                        </Route>
-                        <Route path="*" element={<NotFound />} />
-                    </Routes>
-                </Router>
-            </ThemeProvider>
-        </AuthProvider>
-    );
+            <Route path="application/:id" element={<CompleteApplication />} />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="job-offers" element={<JobOffersList />} />
+              <Route path="job-offer/:id" element={<JobOfferDetails />} />
+              <Route
+                path="reserved-job-offers"
+                element={<ReservedJobOffers />}
+              />
+              <Route
+                path="accepted-job-offers"
+                element={<AcceptedJobOffers />}
+              />
+              <Route path="application/:id" element={<Application />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Router>
+      </ThemeProvider>
+    </AuthProvider>
+  );
 };
 
 export default App;

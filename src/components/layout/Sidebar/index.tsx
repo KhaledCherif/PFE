@@ -61,13 +61,30 @@ const MSidebar = ({
               showProfile={false}
             >
               <Box
-                component="img"
-                src="https://raw.githubusercontent.com/KhaledCherif/PFE/refs/heads/front-vanilla/vanilla/assets/Logo-IIT-blanc-e1683896820653.webp?token=GHSAT0AAAAAACMNTXNDULCWBAGGZHNXCMYYZY5ESBQ"
                 sx={{
-                  width: "100%",
-                  height: "auto",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  my: 2,
                 }}
-              />
+              >
+                <Box
+                  sx={{
+                    backgroundColor: "#1e4b9a",
+                    width: "150px",
+                    height: "auto",
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src="/img/logo.png"
+                    sx={{
+                      width: "100%",
+                      height: "auto",
+                    }}
+                  />
+                </Box>
+              </Box>
               <Box>
                 <SidebarItems />
               </Box>
@@ -103,13 +120,30 @@ const MSidebar = ({
           showProfile={false}
         >
           <Box
-            component="img"
-            src="https://raw.githubusercontent.com/KhaledCherif/PFE/refs/heads/front-vanilla/vanilla/assets/Logo-IIT-blanc-e1683896820653.webp?token=GHSAT0AAAAAACMNTXNDULCWBAGGZHNXCMYYZY5ESBQ"
             sx={{
-              width: "100%",
-              height: "auto",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              my: 2,
             }}
-          />
+          >
+            <Box
+              sx={{
+                backgroundColor: "#1e4b9a",
+                width: "150px",
+                height: "auto",
+              }}
+            >
+              <Box
+                component="img"
+                src="/img/logo.png"
+                sx={{
+                  width: "100%",
+                  height: "auto",
+                }}
+              />
+            </Box>
+          </Box>
           <SidebarItems />
         </Sidebar>
       </Box>
