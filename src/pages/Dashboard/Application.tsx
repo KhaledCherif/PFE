@@ -35,20 +35,53 @@ import {
     Box,
     Breadcrumbs,
     Link,
+    TextField,
     ListItemIcon,
 } from "@mui/material";
 import axios from "axios";
 import dayjs from "dayjs";
 import { baseUrl } from "../../../constant";
 import CustomTextField from "../../components/forms/CustomTextField";
+import { useAuth } from "../../context/AuthContext";
 
 const Application = () => {
+    const { auth } = useAuth();
+    console.log(auth);
     const { id } = useParams();
     const [application, setApplication] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
     const [openDialog, setOpenDialog] = useState(false);
+    const [openSecondDialog, setOpenSecondDialog] = useState(false);
+
     const [selectedDate, setSelectedDate] = useState(dayjs());
+
+    const [formValues, setFormValues] = useState({
+        skills: "",
+        skillsRemarque: "",
+        knowledge: "",
+        knowledgeRemarque: "",
+        trainingDiplomas: "",
+        trainingDiplomasRemarque: "",
+        expertise: "",
+        expertiseRemarque: "",
+        talents: "",
+        talentsRemarque: "",
+        professionalNetwork: "",
+        professionalNetworkRemarque: "",
+        experiences: "",
+        experiencesRemarque: "",
+        projects: "",
+        projectsRemarque: "",
+        humanQualities: "",
+        humanQualitiesRemarque: "",
+        salaryPresentation: "",
+        salaryPresentationRemarque: "",
+        generalPresentation: "",
+        generalPresentationRemarque: "",
+        capacity: "",
+        capacityRemarque: "",
+    });
 
     useEffect(() => {
         fetchApplication();
@@ -80,8 +113,28 @@ const Application = () => {
         }
     };
 
+    const handleScoreChange = (field) => (event) => {
+        setFormValues({ ...formValues, [field]: event.target.value });
+    };
+
+    const handleSubmit = async () => {
+        try {
+            await axios.put(
+                `http://localhost:3000/api/application/${id}/scores`,
+                {
+                    scoreData: {
+                        user: auth.user._id,
+                        ...formValues,
+                    },
+                }
+            );
+            setOpenSecondDialog(false);
+        } catch (error) {
+            console.error("Error updating scores:", error);
+        }
+    };
+
     if (loading) return <CircularProgress />;
-    console.log(application);
     return (
         <Box>
             <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 2 }}>
@@ -116,14 +169,28 @@ const Application = () => {
                 }}
             >
                 {application && application?.dateInterview ? (
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        sx={{ borderRadius: "10px", color: "white" }}
-                        onClick={() => setOpenDialog(true)}
-                    >
-                        Edit Date of Interview
-                    </Button>
+                    <>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            sx={{
+                                borderRadius: "10px",
+                                color: "white",
+                                marginRight: "20px",
+                            }}
+                            onClick={() => setOpenDialog(true)}
+                        >
+                            Edit Date of Interview
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            sx={{ borderRadius: "10px", color: "white" }}
+                            onClick={() => setOpenSecondDialog(true)}
+                        >
+                            Score
+                        </Button>
+                    </>
                 ) : (
                     <Button
                         variant="contained"
@@ -494,6 +561,51 @@ const Application = () => {
                     </Button>
                     <Button
                         onClick={handleConfirmDate}
+                        color="primary"
+                        variant="contained"
+                        sx={{ borderRadius: "10px" }}
+                    >
+                        Confirm
+                    </Button>
+                </DialogActions>
+            </Dialog>
+            <Dialog
+                open={openSecondDialog}
+                onClose={() => setOpenDialog(false)}
+                fullWidth={true}
+                sx={{ ".MuiPaper-root": { borderRadius: "10px" } }}
+            >
+                <DialogTitle>Add Score To The Application</DialogTitle>
+                <DialogContent>
+                    {Object.keys(formValues).map((field) => (
+                        <Box key={field} mb={2}>
+                            <Typography
+                                variant="subtitle1"
+                                fontWeight={600}
+                                component="label"
+                                mb="5px"
+                            >
+                                {field}
+                            </Typography>
+                            <TextField
+                                fullWidth
+                                value={formValues[field]}
+                                onChange={handleScoreChange(field)}
+                            />
+                        </Box>
+                    ))}
+                </DialogContent>
+                <DialogActions>
+                    <Button
+                        variant="outlined"
+                        color="error"
+                        sx={{ borderRadius: "10px" }}
+                        onClick={() => setOpenSecondDialog(false)}
+                    >
+                        Cancel
+                    </Button>
+                    <Button
+                        onClick={handleSubmit}
                         color="primary"
                         variant="contained"
                         sx={{ borderRadius: "10px" }}
