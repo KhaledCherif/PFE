@@ -10,7 +10,7 @@ const {
     pointApplication,
     acceptApplication,
 } = require("../controller/application");
-const { protect } = require("../middleware/authMiddleware");
+// const { protect } = require("../middleware/authMiddleware");
 
 // router.use(protect);
 

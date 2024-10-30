@@ -3,14 +3,13 @@ const { Schema } = mongoose;
 
 const experienceSchema = new Schema(
     {
-        societe: { type: String, required: true },
-        poste: { type: String, required: true },
+        societe: { type: String },
+        poste: { type: String },
         missions: { type: String },
         duree: { type: String },
         contractType: {
             type: String,
             enum: ["CDI", "CDD", "Freelance", "Stage"],
-            required: true,
         },
         salary: { type: Number },
         departure: { type: String },

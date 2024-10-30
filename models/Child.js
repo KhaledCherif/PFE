@@ -3,8 +3,8 @@ const { Schema } = mongoose;
 
 const childSchema = new Schema(
     {
-        date: { type: Date, required: true },
-        place: { type: String, required: true },
+        date: { type: Date },
+        place: { type: String },
         school: { type: String },
     },
     { timestamps: true }

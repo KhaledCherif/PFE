@@ -3,9 +3,9 @@ const { Schema } = mongoose;
 
 const formationSchema = new Schema(
     {
-        etablissement: { type: String, required: true },
-        diploma: { type: String, required: true },
-        graduationYear: { type: Number, required: true },
+        etablissement: { type: String },
+        diploma: { type: String },
+        graduationYear: { type: Number },
     },
     { timestamps: true }
 );

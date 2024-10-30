@@ -3,9 +3,9 @@ const { Schema } = mongoose;
 
 const stageSchema = new Schema(
     {
-        etablissemnt: { type: String, required: true },
-        poste: { type: String, required: true },
-        periode: { type: String, required: true },
+        etablissemnt: { type: String },
+        poste: { type: String },
+        periode: { type: String },
     },
     { timestamps: true }
 );
