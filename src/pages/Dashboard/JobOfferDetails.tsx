@@ -260,15 +260,13 @@ const JobOfferDetails = () => {
                                         {application.phoneNumber1} |{" "}
                                         {application.phoneNumber2}
                                     </TableCell>
-                                    {application.moyenne > 0 && (
-                                        <TableCell
-                                            sx={{
-                                                borderBottom: "1px solid #ddd",
-                                            }}
-                                        >
-                                            {application.moyenne}
-                                        </TableCell>
-                                    )}
+                                    <TableCell
+                                        sx={{
+                                            borderBottom: "1px solid #ddd",
+                                        }}
+                                    >
+                                        {application.moyenne}
+                                    </TableCell>
                                     <TableCell
                                         sx={{ borderBottom: "1px solid #ddd" }}
                                     >

@@ -221,7 +221,7 @@ const CompleteApplication = () => {
     const handleSubmit = async () => {
         try {
             await axios.put(`${baseUrl}/application/${id}`, formData);
-            setOpen(false);
+                setOpen(false);
             setApplication((prev) => ({ ...prev, ...formData }));
         } catch (error) {
             console.error("Failed to submit application", error);

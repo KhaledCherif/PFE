@@ -18,7 +18,6 @@ const CreateJobOfferDialog: React.FC<EditJobOfferDialogProps> = ({
     const { auth } = useAuth();
     const onSubmit = async (values: any) => {
         const { title, numberOfPeopleWanted, description, tag } = values;
-        console.log(auth);
         await axios.post(
             `${baseUrl}/jobOffer/`,
             {

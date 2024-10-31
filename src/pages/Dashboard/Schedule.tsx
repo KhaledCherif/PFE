@@ -19,7 +19,7 @@ import axios from "axios";
 import { baseUrl } from "../../../constant";
 import { IconEye, IconInfoCircle } from "@tabler/icons-react";
 
-const JobOfferApplicationsByTitle = () => {
+const Schedule = () => {
     const { title } = useParams();
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
@@ -49,10 +49,8 @@ const JobOfferApplicationsByTitle = () => {
 
     const fetchApplicationsByJobOffer = async () => {
         try {
-            const response = await axios.get(
-                `${baseUrl}/reserve-application/${title}?tag=${tag}`
-            );
-            setApplications(response.data.reserveApplication.applications);
+            const response = await axios.get(`${baseUrl}/application/schedule`);
+            setApplications(response.data);
             setLoading(false);
         } catch (error) {
             console.error("Error fetching job offer:", error);
@@ -72,21 +70,31 @@ const JobOfferApplicationsByTitle = () => {
             </Box>
         );
 
+    function formatDateTime(dateTimeString) {
+        const date = new Date(dateTimeString);
+
+        // Format the date part
+        const formattedDate = date.toLocaleDateString();
+
+        // Format the time part (hours and minutes only)
+        const formattedTime = date.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+
+        // Combine the date and time parts
+        return `${formattedDate} ${formattedTime}`;
+    }
+
     return (
         <Box>
             <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 2 }}>
                 <Link color="inherit" to="/dashboard">
                     Dashboard
                 </Link>
-                <Link color="inherit" to="/dashboard/reserved-job-offers">
-                    Reserved Job Offers List
-                </Link>
-                <Typography color="text.primary">
-                    Reserved Job Offer Applications
-                </Typography>
             </Breadcrumbs>
             <Typography variant="h4" sx={{ marginBottom: "10px" }}>
-                Applications
+                Schedule
             </Typography>
             <TableContainer
                 sx={{
@@ -104,7 +112,7 @@ const JobOfferApplicationsByTitle = () => {
                                     borderBottom: "1px solid #ddd",
                                 }}
                             >
-                                Name
+                                job Offer title
                             </TableCell>
                             <TableCell
                                 sx={{
@@ -112,7 +120,7 @@ const JobOfferApplicationsByTitle = () => {
                                     borderBottom: "1px solid #ddd",
                                 }}
                             >
-                                CIN
+                                Name
                             </TableCell>
                             <TableCell
                                 sx={{
@@ -138,14 +146,14 @@ const JobOfferApplicationsByTitle = () => {
                             >
                                 Contact Information
                             </TableCell>
-                            <TableCell
+                            {/* <TableCell
                                 sx={{
                                     fontWeight: "Bold",
                                     borderBottom: "1px solid #ddd",
                                 }}
                             >
                                 Actions
-                            </TableCell>
+                            </TableCell> */}
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -155,48 +163,30 @@ const JobOfferApplicationsByTitle = () => {
                                     <TableCell
                                         sx={{ borderBottom: "1px solid #ddd" }}
                                     >
+                                        {application.jobOffer.title}
+                                    </TableCell>
+                                    <TableCell
+                                        sx={{ borderBottom: "1px solid #ddd" }}
+                                    >
                                         {application.firstName}{" "}
                                         {application.lastName}
                                     </TableCell>
                                     <TableCell
                                         sx={{ borderBottom: "1px solid #ddd" }}
                                     >
-                                        {application.CIN}
+                                        <Chip
+                                            label="Pending"
+                                            size="small"
+                                            color="error"
+                                            variant="outlined"
+                                        />
                                     </TableCell>
                                     <TableCell
                                         sx={{ borderBottom: "1px solid #ddd" }}
                                     >
-                                        {application.status === "Pending" && (
-                                            <Chip
-                                                label="Pending"
-                                                size="small"
-                                                color="warning"
-                                                variant="outlined"
-                                            />
-                                        )}
-                                        {application.status === "Active" && (
-                                            <Chip
-                                                label="Active"
-                                                size="small"
-                                                color="success"
-                                                variant="outlined"
-                                            />
-                                        )}
-                                        {application.status === "Decline" && (
-                                            <Chip
-                                                label="Decline"
-                                                size="small"
-                                                color="error"
-                                                variant="outlined"
-                                            />
-                                        )}
-                                    </TableCell>
-                                    <TableCell
-                                        sx={{ borderBottom: "1px solid #ddd" }}
-                                    >
-                                        {new Date(
+                                        {formatDateTime(
                                             application.dateInterview
-                                        ).toLocaleDateString()}
+                                        )}
                                     </TableCell>
                                     <TableCell
                                         sx={{ borderBottom: "1px solid #ddd" }}
@@ -204,21 +194,6 @@ const JobOfferApplicationsByTitle = () => {
                                         Email: {application.email} | Phone:{" "}
                                         {application.phoneNumber1} |{" "}
                                         {application.phoneNumber2}
-                                    </TableCell>
-                                    <TableCell
-                                        sx={{ borderBottom: "1px solid #ddd" }}
-                                    >
-                                        <Button
-                                            size="small"
-                                            variant="outlined"
-                                            color="info"
-                                            sx={{ borderRadius: "10px" }}
-                                            component={Link}
-                                            to={`/dashboard/reserved-application/${application._id}`}
-                                        >
-                                            <IconEye />
-                                            View
-                                        </Button>
                                     </TableCell>
                                 </TableRow>
                             ))
@@ -251,4 +226,4 @@ const JobOfferApplicationsByTitle = () => {
     );
 };
 
-export default JobOfferApplicationsByTitle;
+export default Schedule;

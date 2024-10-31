@@ -1,13 +1,12 @@
-import { IconLayoutDashboard, IconBriefcase } from "@tabler/icons-react";
+import {
+    IconBook,
+    IconBriefcase,
+    IconSquareRoundedCheck,
+    IconBoxMultiple,
+} from "@tabler/icons-react";
 import { uniqueId } from "lodash";
 
 const Menuitems = [
-    {
-        id: uniqueId(),
-        title: "Dashboard",
-        icon: IconLayoutDashboard,
-        href: "/dashboard",
-    },
     {
         id: uniqueId(),
         title: "Job Offer List",
@@ -16,14 +15,20 @@ const Menuitems = [
     },
     {
         id: uniqueId(),
+        title: "Schedule",
+        icon: IconBook,
+        href: "/dashboard/schedule",
+    },
+    {
+        id: uniqueId(),
         title: "Reserved Job Offer List",
-        icon: IconBriefcase,
+        icon: IconBoxMultiple,
         href: "/dashboard/reserved-job-offers",
     },
     {
         id: uniqueId(),
         title: "Accepted Job Offer List",
-        icon: IconBriefcase,
+        icon: IconSquareRoundedCheck,
         href: "/dashboard/accepted-job-offers",
     },
 ];

@@ -46,7 +46,6 @@ import { useAuth } from "../../context/AuthContext";
 
 const Application = () => {
     const { auth } = useAuth();
-    console.log(auth);
     const { id } = useParams();
     const [application, setApplication] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -82,6 +81,21 @@ const Application = () => {
         capacity: "",
         capacityRemarque: "",
     });
+
+    const formValuesTypeNumber = [
+        "skills",
+        "knowledge",
+        "trainingDiplomas",
+        "expertise",
+        "talents",
+        "professionalNetwork",
+        "experiences",
+        "projects",
+        "humanQualities",
+        "salaryPresentation",
+        "generalPresentation",
+        "capacity",
+    ];
 
     useEffect(() => {
         fetchApplication();
@@ -130,6 +144,7 @@ const Application = () => {
             );
             setOpenSecondDialog(false);
         } catch (error) {
+            alert(error.response.data.message);
             console.error("Error updating scores:", error);
         }
     };
@@ -577,23 +592,45 @@ const Application = () => {
             >
                 <DialogTitle>Add Score To The Application</DialogTitle>
                 <DialogContent>
-                    {Object.keys(formValues).map((field) => (
-                        <Box key={field} mb={2}>
-                            <Typography
-                                variant="subtitle1"
-                                fontWeight={600}
-                                component="label"
-                                mb="5px"
-                            >
-                                {field}
-                            </Typography>
-                            <TextField
-                                fullWidth
-                                value={formValues[field]}
-                                onChange={handleScoreChange(field)}
-                            />
-                        </Box>
-                    ))}
+                    {Object.keys(formValues).map((field) => {
+                        if (formValuesTypeNumber.includes(field)) {
+                            return (
+                                <Box key={field} mb={2}>
+                                    <Typography
+                                        variant="subtitle1"
+                                        fontWeight={600}
+                                        component="label"
+                                        mb="5px"
+                                    >
+                                        {field}
+                                    </Typography>
+                                    <TextField
+                                        fullWidth
+                                        type="number"
+                                        value={formValues[field]}
+                                        onChange={handleScoreChange(field)}
+                                    />
+                                </Box>
+                            );
+                        }
+                        return (
+                            <Box key={field} mb={2}>
+                                <Typography
+                                    variant="subtitle1"
+                                    fontWeight={600}
+                                    component="label"
+                                    mb="5px"
+                                >
+                                    {field}
+                                </Typography>
+                                <TextField
+                                    fullWidth
+                                    value={formValues[field]}
+                                    onChange={handleScoreChange(field)}
+                                />
+                            </Box>
+                        );
+                    })}
                 </DialogContent>
                 <DialogActions>
                     <Button

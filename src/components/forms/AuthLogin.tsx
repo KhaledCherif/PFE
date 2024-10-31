@@ -19,7 +19,7 @@ const validationSchema = Yup.object({
     email: Yup.string()
         .email("Please enter a valid email address.")
         .required("Email is required."),
-    password: Yup.string().required("Password is required."),
+    password: Yup.string(),
 });
 
 const initialValues = {
@@ -44,13 +44,24 @@ const AuthLogin = ({ title, subtitle, subtext, login }: LoginType) => {
                 email: values.email,
                 password: values.password,
             });
+
             const { token, user } = response.data;
             console.log(token);
             console.log(user);
+
+            // Regular login flow if no password reset is required
             login(token, user);
-            navigate("/dashboard");
+            navigate("/dashboard/job-offers");
         } catch (error: any) {
             if (
+                error.response &&
+                error.response.status === 400 &&
+                error.response.data.message === "Password must be changed"
+            ) {
+                const { token } = error.response.data;
+                console.log("Password must be changed, token:", token);
+                navigate("/checkEmail", { state: { token } });
+            } else if (
                 error.response &&
                 error.response.data &&
                 error.response.data.message

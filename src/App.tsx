@@ -6,14 +6,19 @@ import Settings from "./pages/dashboard/Settings";
 import Forget from "./pages/auth/Forget";
 import Home from "./pages/public/Home";
 import Login from "./pages/auth/Login";
+import CheckEmail from "./pages/auth/CheckEmail";
+import SetNewPasswordPage from "./pages/auth/SetNewPasswordPage";
 import NotFound from "./pages/public/NotFound";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import JobOffersList from "./pages/dashboard/JobOffersList";
 import { baselightTheme } from "./theme/DefaultColors";
 import JobOfferDetails from "./pages/dashboard/JobOfferDetails";
-import JobOfferApplicationsByTitle from "./pages/dashboard/JobOfferApplicationsByTitle";
+import Schedule from "./pages/dashboard/Schedule";
+import ReservedJobOfferApplicationsByTitle from "./pages/dashboard/ReservedJobOfferApplicationsByTitle";
+import AcceptedJobOfferApplicationsByTitle from "./pages/dashboard/AcceptedJobOfferApplicationsByTitle";
 import Application from "./pages/dashboard/Application";
 import ReservedApplication from "./pages/dashboard/ReservedApplication";
+import AcceptedApplication from "./pages/dashboard/AcceptedApplication";
 import JobOfferList from "./pages/public/JobOfferList";
 import CompleteApplication from "./pages/public/Application";
 import ReservedJobOffers from "./pages/dashboard/ReservedJobOffers";
@@ -28,6 +33,11 @@ const App = () => {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/login" element={<Login />} />
+                        <Route
+                            path="/password/:token"
+                            element={<SetNewPasswordPage />}
+                        />
+                        <Route path="/checkEmail" element={<CheckEmail />} />
                         <Route path="/forget" element={<Forget />} />
                         <Route path="/job-offers" element={<JobOfferList />} />
                         <Route
@@ -47,13 +57,22 @@ const App = () => {
                                 path="job-offers"
                                 element={<JobOffersList />}
                             />
+                            <Route path="schedule" element={<Schedule />} />
                             <Route
                                 path="job-offer/:id"
                                 element={<JobOfferDetails />}
                             />
                             <Route
                                 path="job-offer/title/:title"
-                                element={<JobOfferApplicationsByTitle />}
+                                element={
+                                    <ReservedJobOfferApplicationsByTitle />
+                                }
+                            />
+                            <Route
+                                path="accepted-job-offer/title/:title"
+                                element={
+                                    <AcceptedJobOfferApplicationsByTitle />
+                                }
                             />
                             <Route
                                 path="reserved-job-offers"
@@ -70,6 +89,10 @@ const App = () => {
                             <Route
                                 path="reserved-application/:id"
                                 element={<ReservedApplication />}
+                            />
+                            <Route
+                                path="accepted-application/:id"
+                                element={<AcceptedApplication />}
                             />
                             <Route path="settings" element={<Settings />} />
                             <Route path="*" element={<NotFound />} />
