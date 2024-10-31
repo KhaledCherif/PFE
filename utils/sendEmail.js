@@ -2,21 +2,21 @@ const nodemailer = require("nodemailer");
 
 const sendEmail = async (email, subject, message) => {
     const transporter = nodemailer.createTransport({
-        host: "smtp.office365.com",
-        port: 587,
-        secure: false,
+        service: "gmail",
         auth: {
-            user: process.env.EMAIL,
-            pass: process.env.PASSWORD,
+            user: "cherifkhaled.tn@gmail.com",
+            pass: "jgwvqdunrtdxwsfe",
         },
     });
 
     await transporter.sendMail({
-        from: process.env.EMAIL,
+        from: "cherifkhaled.tn@gmail.com",
         to: email,
         subject,
         text: message,
     });
+
+    console.log("emailsent");
 };
 
 module.exports = sendEmail;

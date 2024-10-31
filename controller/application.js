@@ -4,7 +4,6 @@ const Formation = require("../models/Formation");
 const Child = require("../models/Child");
 const Experience = require("../models/Experience");
 const Score = require("../models/Score");
-const ReserveApplication = require("../models/ReserveApplication");
 const AcceptedApplication = require("../models/AcceptedApplication");
 const JobOffer = require("../models/JobOffer");
 
@@ -102,19 +101,59 @@ const completeApplication = async (req, res) => {
 
 const addScoreToApplication = async (req, res) => {
     try {
-        const { id } = req.params;
+        const { id } = req.params; // Application ID
         const { scoreData } = req.body;
+        const userId = scoreData.user; // Assuming `user` field in `scoreData` holds the user's ID
 
-        // Create a new score
-        const newScore = new Score(scoreData);
-        await newScore.save();
+        // Validate that each skill is at most 5
+        const skillFields = [
+            "skills",
+            "knowledge",
+            "trainingDiplomas",
+            "expertise",
+            "talents",
+            "professionalNetwork",
+            "experiences",
+            "projects",
+            "humanQualities",
+            "salaryPresentation",
+            "generalPresentation",
+            "capacity",
+        ];
+
+        for (const field of skillFields) {
+            if (scoreData[field] > 5) {
+                return res
+                    .status(400)
+                    .json({ message: `${field} must not exceed 5.` });
+            }
+        }
 
         // Find the application
-        const application = await Application.findById(id);
+        const application = await Application.findById(id).populate(
+            "score1 score2"
+        );
 
         if (!application) {
             return res.status(404).json({ message: "Application not found" });
         }
+
+        // Check if the user has already submitted a score to this application
+        if (
+            (application.score1 &&
+                application.score1.user.toString() === userId) ||
+            (application.score2 &&
+                application.score2.user.toString() === userId)
+        ) {
+            return res.status(400).json({
+                message:
+                    "User has already submitted a score for this application.",
+            });
+        }
+
+        // Create a new score
+        const newScore = new Score(scoreData);
+        await newScore.save();
 
         // Attach the score to either score1 or score2
         if (!application.score1) {
@@ -132,7 +171,7 @@ const addScoreToApplication = async (req, res) => {
             const score1 = await Score.findById(application.score1);
             const score2 = await Score.findById(application.score2);
 
-            // Calculate the moyenne (assume each score has certain skills you sum)
+            // Calculate the moyenne
             const totalSkillsScore1 =
                 score1.skills +
                 score1.knowledge +
@@ -203,9 +242,17 @@ const pointApplication = async (req, res) => {
         const savedApplication = await application.save();
 
         // // Send email
-        // const subject = "Interview Invitation";
-        // const message = `Dear ${application.firstName}, You are invited to attend your interview on ${application.dateInterview}. Please come to our building.`;
-        // await sendEmail(application.email, subject, message);
+        const subject = "Interview Invitation";
+        const message = `Dear ${application.firstName}, 
+
+        You are invited to attend your interview on ${application.dateInterview}. Please come to our building.
+
+        Additionally, please visit the following link to continue filling out your application details: 
+        [Complete Your Application](http://localhost:5173/application/${application._id})
+
+        Thank you, and we look forward to seeing you!`;
+
+        await sendEmail(application.email, subject, message);
 
         res.status(200).json({
             message: "Interview scheduled and email sent",
@@ -319,6 +366,22 @@ const deleteApplication = async (req, res) => {
     }
 };
 
+const getApplicationsByDate = async (req, res) => {
+    try {
+        const applications = await Application.find({
+            status: "Pending",
+            dateInterview: { $ne: null },
+        })
+            .sort({ dateInterview: 1 })
+            .populate("jobOffer");
+
+        res.status(200).json(applications);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
 module.exports = {
     createInitialApplication,
     completeApplication,
@@ -328,4 +391,5 @@ module.exports = {
     getApplicationById,
     acceptApplication,
     deleteApplication,
+    getApplicationsByDate,
 };

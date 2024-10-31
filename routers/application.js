@@ -9,6 +9,7 @@ const {
     getApplicationsByJobOffer,
     pointApplication,
     acceptApplication,
+    getApplicationsByDate,
 } = require("../controller/application");
 // const { protect } = require("../middleware/authMiddleware");
 
@@ -25,6 +26,9 @@ router.put("/:id/scores", addScoreToApplication);
 
 // Get all applications for a job offer, sorted by moyenne
 router.get("/:jobOfferId/applications", getApplicationsByJobOffer);
+
+// Get Schedule
+router.get("/schedule", getApplicationsByDate);
 
 // Get single application by id
 router.get("/:id", getApplicationById);

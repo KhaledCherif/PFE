@@ -7,6 +7,7 @@ const {
     deleteUser,
     getUsers,
     updateUserStatus,
+    updateUserPassword,
 } = require("../controller/user");
 const { protect } = require("../middleware/authMiddleware");
 
@@ -17,6 +18,7 @@ router.get("/", getUsers);
 router.get("/:id", getUserById);
 router.put("/:id", updateUser);
 router.put("/:id/status", updateUserStatus);
+router.put("/:id/password", updateUserPassword);
 router.delete("/:id", deleteUser);
 
 module.exports = router;

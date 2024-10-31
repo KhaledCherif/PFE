@@ -91,17 +91,17 @@ const getAcceptedApplicationByTitleAndTag = async (req, res) => {
         const query = { title };
         if (tag) query.tag = tag;
 
-        const AcceptedApplication = await AcceptedApplication.findOne(
+        const acceptedApplication = await AcceptedApplication.findOne(
             query
         ).populate("applications");
 
-        if (!AcceptedApplication) {
+        if (!acceptedApplication) {
             return res
                 .status(404)
                 .json({ message: "Accepted application not found" });
         }
 
-        res.status(200).json({ AcceptedApplication });
+        res.status(200).json({ acceptedApplication });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
