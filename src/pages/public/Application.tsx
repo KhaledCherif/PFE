@@ -124,7 +124,7 @@ const applicationData = {
 };
 const FormData = {
     nationality: "",
-    status: "",
+    status: "Pending",
     birthDate: "",
     birthPlace: "",
     CIN: "",
