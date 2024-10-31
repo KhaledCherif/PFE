@@ -1,4 +1,5 @@
 const ReserveApplication = require("../models/ReserveApplication");
+const Application = require("../models/Application");
 
 // Create a new ReserveApplication or add to an existing one
 const createOrAddReserveApplication = async (req, res) => {
@@ -117,10 +118,45 @@ const deleteReserveApplication = async (req, res) => {
     }
 };
 
+const acceptReservedApplication = async (req, res) => {
+    const { id } = req.params;
+
+    try {
+        const application = await Application.findById(id);
+
+        if (!application) {
+            return res.status(404).json({ message: "Application not found" });
+        }
+
+        application.status = "Hired";
+        await application.save();
+
+        const reserveApplication = await ReserveApplication.findOne({
+            applications: id,
+        });
+
+        if (reserveApplication) {
+            reserveApplication.applications =
+                reserveApplication.applications.filter(
+                    (appId) => appId.toString() !== id
+                );
+            await reserveApplication.save();
+        }
+
+        res.status(200).json({
+            message:
+                "Reserved application accepted and removed from ReserveApplication",
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 module.exports = {
     createOrAddReserveApplication,
     getReserveApplications,
     getReserveApplicationById,
     getReserveApplicationByTitleAndTag,
     deleteReserveApplication,
+    acceptReservedApplication,
 };

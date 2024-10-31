@@ -222,6 +222,7 @@ const getApplicationById = async (req, res) => {
 
     try {
         const application = await Application.findById(id)
+            .populate("jobOffer")
             .populate("stages")
             .populate("formations")
             .populate("children")
