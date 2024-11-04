@@ -5,52 +5,52 @@ import { useAuth } from "../../../context/AuthContext";
 import UserForm from "../../forms/UserForm";
 
 interface CreateUserDialogProps {
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  fetchUsers: () => void;
+    open: boolean;
+    setOpen: (open: boolean) => void;
+    fetchUsers: () => void;
 }
 
 const CreateUserDialog: React.FC<CreateUserDialogProps> = ({
-  open,
-  setOpen,
-  fetchUsers,
+    open,
+    setOpen,
+    fetchUsers,
 }) => {
-  const { auth } = useAuth();
+    const { auth } = useAuth();
 
-  const onSubmit = async (values: any) => {
-    const { name, prename, email, password, status } = values;
-    await axios.post(
-      `${baseUrl}/users/`,
-      {
-        name,
-        prename,
-        email,
-        password,
-        status,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      }
+    const onSubmit = async (values: any) => {
+        const { name, prename, email, password, isActive } = values;
+        await axios.post(
+            `${baseUrl}/user/`,
+            {
+                name,
+                prename,
+                email,
+                password,
+                isActive,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${auth.token}`,
+                },
+            }
+        );
+        fetchUsers();
+        setOpen(false);
+    };
+
+    return (
+        <Dialog
+            open={open}
+            onClose={() => setOpen(false)}
+            fullWidth={true}
+            sx={{ ".MuiPaper-root": { borderRadius: "10px" } }}
+        >
+            <DialogTitle>Create User</DialogTitle>
+            <DialogContent>
+                <UserForm onSubmit={onSubmit} mode="create" />
+            </DialogContent>
+        </Dialog>
     );
-    fetchUsers();
-    setOpen(false);
-  };
-
-  return (
-    <Dialog
-      open={open}
-      onClose={() => setOpen(false)}
-      fullWidth={true}
-      sx={{ ".MuiPaper-root": { borderRadius: "10px" } }}
-    >
-      <DialogTitle>Create User</DialogTitle>
-      <DialogContent>
-        <UserForm onSubmit={onSubmit} mode="create" />
-      </DialogContent>
-    </Dialog>
-  );
 };
 
 export default CreateUserDialog;

@@ -1,12 +1,16 @@
 import { useLocation } from "react-router-dom";
 import { Box, List } from "@mui/material";
-import Menuitems from "./Menuitems";
+import getMenuItems from "./Menuitems";
 import NavItem from "./NavItem";
 import NavGroup from "./NavGroup";
+import { useAuth } from "../../../context/AuthContext";
 
 const SidebarItems = ({ toggleMobileSidebar }: any) => {
+    const { auth } = useAuth();
     const location = useLocation();
     const pathDirect = location.pathname;
+
+    const Menuitems = getMenuItems(auth);
 
     return (
         <Box sx={{ px: 3 }}>
