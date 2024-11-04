@@ -72,6 +72,15 @@ const ReservedJobOfferApplicationsByTitle = () => {
             </Box>
         );
 
+    const handleAccept = async (id: any) => {
+        try {
+            await axios.put(`${baseUrl}/application/${id}/accept`);
+            fetchApplicationsByJobOffer();
+        } catch (error) {
+            console.error("Error updating date:", error);
+        }
+    };
+
     return (
         <Box>
             <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 2 }}>
@@ -212,12 +221,26 @@ const ReservedJobOfferApplicationsByTitle = () => {
                                             size="small"
                                             variant="outlined"
                                             color="info"
-                                            sx={{ borderRadius: "10px" }}
+                                            sx={{
+                                                borderRadius: "10px",
+                                                marginRight: "10px",
+                                            }}
                                             component={Link}
                                             to={`/dashboard/reserved-application/${application._id}`}
                                         >
                                             <IconEye />
                                             View
+                                        </Button>
+                                        <Button
+                                            size="small"
+                                            variant="outlined"
+                                            color="success"
+                                            sx={{ borderRadius: "10px" }}
+                                            onClick={() =>
+                                                handleAccept(application._id)
+                                            }
+                                        >
+                                            Hire
                                         </Button>
                                     </TableCell>
                                 </TableRow>

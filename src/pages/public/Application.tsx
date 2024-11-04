@@ -221,7 +221,7 @@ const CompleteApplication = () => {
     const handleSubmit = async () => {
         try {
             await axios.put(`${baseUrl}/application/${id}`, formData);
-                setOpen(false);
+            setOpen(false);
             setApplication((prev) => ({ ...prev, ...formData }));
         } catch (error) {
             console.error("Failed to submit application", error);
@@ -735,29 +735,6 @@ const CompleteApplication = () => {
                             handleFieldChange("motherName", e.target.value)
                         }
                     />
-                </Box>
-
-                {/* Skills dropdowns */}
-                <Box mb={2}>
-                    <Typography
-                        variant="subtitle1"
-                        fontWeight={600}
-                        component="label"
-                        mb="5px"
-                    >
-                        Word Skill Level
-                    </Typography>
-                    <Select
-                        fullWidth
-                        value={formData.word}
-                        onChange={(e) =>
-                            handleFieldChange("word", e.target.value)
-                        }
-                    >
-                        <MenuItem value="Basique">Basique</MenuItem>
-                        <MenuItem value="Bonne">Bonne</MenuItem>
-                        <MenuItem value="Excellente">Excellente</MenuItem>
-                    </Select>
                 </Box>
 
                 <Box mb={2}>
