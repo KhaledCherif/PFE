@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 
 const createUser = async (req, res) => {
     try {
-        const { name, prename, password, email } = req.body;
+        const { name, prename, password, email, isActive } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -13,6 +13,7 @@ const createUser = async (req, res) => {
             password: hashedPassword,
             email,
             role: "Rh",
+            isActive,
         });
 
         res.status(201).json({
@@ -39,7 +40,7 @@ const getUserById = async (req, res) => {
 };
 
 const updateUser = async (req, res) => {
-    const { email, password } = req.body;
+    const { email, password, name, prename, isActive } = req.body;
     try {
         const user = await User.findById(req.params.id);
 
@@ -47,9 +48,11 @@ const updateUser = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        console.log("email= ", email, "  password= ", password);
-
         if (email) user.email = email;
+        if (name) user.name = name;
+        if (prename) user.prename = prename;
+        user.isActive = isActive;
+
         if (password) {
             const hashedPassword = await bcrypt.hash(password, 10);
             user.password = hashedPassword;
@@ -133,10 +136,12 @@ const getUsers = async (req, res) => {
             users.map((user) => {
                 if (user.role == "Rh")
                     return {
+                        _id: user._id,
                         email: user.email,
                         name: user.name,
                         prename: user.prename,
                         isActive: user.isActive,
+                        isChanged: user.isChanged,
                     };
             })
         );
